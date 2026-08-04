@@ -1,0 +1,39 @@
+schema_version: 1
+robot: wbr
+ipc_prefix: wbr
+timestep: 0.001
+
+control:
+  force_relax: false
+  command:
+    max_velocity: 0.8
+    max_yaw_rate: 1.5
+  motor_zero_rad: [-0.06, -0.20, 0, 0.06, 0.20, 0]
+  pid:
+    leg:
+      len: {kp: 6000, ki: 0, kd: -1500, max_out: 100, max_i: 0, mode: dvel}
+      phi: {kp: 0.7, ki: 0, kd: 1.4, max_out: 20, max_i: 0.005}
+    roll: {kp: 0.7, ki: 0.0001, kd: 1.4, max_out: 0.05, max_i: 0.005}
+    len_balance: {kp: 2000, ki: 0, kd: -400, max_out: 125, max_i: 0}
+    recover: {kp: 20, kd: 10, slope: 0.005, kick_torque: 15}
+    flatten:
+      high_phi: {kp: 10, kd: 5, slope: 0.01}
+      low_phi: {kp: 5, kd: 10, slope: 0.002}
+    neutral: {kp: 30, kd: 10, slope: 0.003}
+  fsm:
+    enter_normal_alpha: 0.58
+    enter_normal_ticks: 8
+    exit_relax_alpha: 1.05
+    exit_relax_ticks: 250
+    offground_min_air_ticks: 800
+
+keyboard_bindings:
+  # Raw key codes are interpreted by wbr_control, not robot_sdk.
+  enable: Space
+  forward: W
+  backward: S
+  left: A
+  right: D
+  length_low: Q
+  length_mid: E
+  length_high: F
