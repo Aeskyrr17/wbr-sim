@@ -63,7 +63,9 @@ robot_sdk::low_command run_controller(const robot_sdk::low_state& state, const r
 
     robot_sdk::low_command result{};
     result.num_motors = 6;
-    if (command.move && !cfg.chassis.force_relax)
+    const bool jump_active = fsm.state() == controller::chassis_state::jump ||
+                             fsm.state() == controller::chassis_state::offground;
+    if ((command.move || jump_active) && !cfg.chassis.force_relax)
         for (std::size_t i = 0; i < 6; ++i) result.motors[i].tau = output.motor.tau[i];
     return result;
 }

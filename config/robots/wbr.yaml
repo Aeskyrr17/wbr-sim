@@ -29,7 +29,7 @@ control:
 
 keyboard_bindings:
   # Raw key codes are interpreted by wbr_control, not robot_sdk.
-  enable: Space
+  enable: Enter
   forward: W
   backward: S
   left: A
@@ -37,3 +37,5 @@ keyboard_bindings:
   length_low: Q
   length_mid: E
   length_high: F
+  jump: Space
+  stair: G

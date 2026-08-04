@@ -13,9 +13,10 @@ controller::input_snapshot_t map_keyboard(const robot_sdk::keyboard_state& keybo
     out.q = keyboard.is_down(robot_sdk::key_code::q);
     out.e = keyboard.is_down(robot_sdk::key_code::e);
     out.f = keyboard.is_down(robot_sdk::key_code::f);
-    out.space = keyboard.is_down(robot_sdk::key_code::space);
+    out.enter = keyboard.is_down(robot_sdk::key_code::enter);
+    out.jump = keyboard.is_down(robot_sdk::key_code::space);
+    out.stair = keyboard.is_down(robot_sdk::key_code::g);
     return out;
 }
 
 }  // namespace wbr_control
-

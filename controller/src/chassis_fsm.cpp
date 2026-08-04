@@ -23,6 +23,9 @@ void chassis_fsm::reset()
         normal_exit_cnt_ = 0;
         flying_ = false;
         going_stair_ = false;
+        jump_ticks_ = 0;
+        jump_air_ticks_ = 0;
+        jump_yaw_ = 0.0f;
         target_len_ = cfg_.lmin;
         len_slope_.set_default(cfg_.lmin);
         len_slope_.set_asymmetric(0.0002f, 0.0007f);
@@ -46,7 +49,9 @@ void chassis_fsm::step(const fsm_inputs& in, fsm_outputs& out)
         const float pitch = in.ins.pitch;
         const float dpitch = in.ins.gyro_p;
 
-        if (!in.cmd.move || cfg_.force_relax)
+        if (cfg_.force_relax ||
+            (!in.cmd.move && !in.cmd.jump && state_ != chassis_state::jump &&
+             state_ != chassis_state::offground))
         {
             state_ = chassis_state::relax;
         }
@@ -63,6 +68,16 @@ void chassis_fsm::step(const fsm_inputs& in, fsm_outputs& out)
         else
         {
             flipover_cnt_ = 0;
+            if (in.cmd.jump && (state_ == chassis_state::normal || state_ == chassis_state::neutral ||
+                                state_ == chassis_state::relax))
+            {
+                state_ = chassis_state::jump;
+                jump_ticks_ = 0;
+                jump_air_ticks_ = 0;
+                jump_yaw_ = in.ins.total_yaw;
+                in.left.delta_init_ = false;
+                in.right.delta_init_ = false;
+            }
         }
 
         float fl[2] = {};
@@ -92,6 +107,12 @@ void chassis_fsm::step(const fsm_inputs& in, fsm_outputs& out)
             break;
         case chassis_state::spin:
             step_spin(in, fl, fr, twl, twr);
+            break;
+        case chassis_state::jump:
+            step_jump(in, fl, fr, twl, twr);
+            break;
+        case chassis_state::gostair:
+            step_gostair(in, fl, fr, twl, twr);
             break;
         default:
             in.left.relax();
@@ -290,9 +311,29 @@ void chassis_fsm::step_normal(const fsm_inputs& in, fsm_outputs& out, float pitc
             state_ = chassis_state::spin;
         }
 
+        if (in.cmd.stair)
+        {
+            going_stair_ = !going_stair_;
+            if (!going_stair_)
+            {
+                target_len_ = cfg_.lmin;
+            }
+        }
         if (!going_stair_ && !flying_)
         {
             target_len_ = clamp(in.cmd.len, cfg_.lmin, cfg_.lmax);
+        }
+        else if (going_stair_ && !flying_)
+        {
+            target_len_ = cfg_.lmax;
+            if (air_protect_cnt_ >= 75U &&
+                ll.alpha_ - ll.alpha_eq_ > 0.2f && rl.alpha_ - rl.alpha_eq_ > 0.2f)
+            {
+                in.left.delta_init_ = false;
+                in.right.delta_init_ = false;
+                state_ = chassis_state::gostair;
+                air_protect_cnt_ = 0;
+            }
         }
 
         const float cmd_len = len_slope_.update_val(target_len_);
@@ -429,8 +470,98 @@ void chassis_fsm::step_spin(const fsm_inputs& in, float fl[2], float fr[2], floa
 
         const auto& lb = cfg_.fsm_pid.len_balance;
         l.tune_len_pd(lb.kp, lb.ki, lb.kd);
-        r.tune_len_pd(lb.kp, lb.ki, lb.kd);
+    r.tune_len_pd(lb.kp, lb.ki, lb.kd);
+}
+
+void chassis_fsm::step_jump(const fsm_inputs& in, float fl[2], float fr[2], float& twl, float& twr)
+{
+    auto& l = in.left;
+    auto& r = in.right;
+    const auto& ll = l.link();
+    const auto& rl = r.link();
+
+    // The reference controller uses the leg-length threshold.  Keep that
+    // behavior, but add a bounded fallback so a noisy/stalled length estimate
+    // cannot hold the FSM in EXTENDING forever and prevent leg retraction.
+    const bool extending = (ll.len_ < 0.32f || rl.len_ < 0.32f) && jump_ticks_ < 350U;
+    float ref[10] = {};
+    if (jump_ticks_ < 1U)
+    {
+        jump_ticks_ = 1U;
     }
 
-}  // namespace controller
+    if (extending)
+    {
+        ref[2] = jump_yaw_;
+    }
+    else
+    {
+        ref[0] = in.observed_x[0];
+        ref[1] = in.observed_x[1];
+        ref[2] = in.observed_x[2];
+        ref[3] = in.observed_x[3];
+        ref[8] = in.observed_x[8];
+        ref[9] = in.observed_x[9];
+    }
+    ref[4] = ll.alpha_eq_;
+    ref[6] = rl.alpha_eq_;
+    lqr_.mode = lqr_mode::low;
+    lqr_.update(ll.len_, rl.len_, ref, in.observed_x, cfg_);
+    twl = lqr_.tout[0];
+    twr = lqr_.tout[1];
+    fl[1] = extending ? lqr_.tout[2] : lqr_.tout[2] * 0.4f;
+    fr[1] = extending ? lqr_.tout[3] : lqr_.tout[3] * 0.4f;
 
+    // Match wbr_2026: extend with a strong generalized leg force until the
+    // legs reach the launch length, then hold the compact in-air posture.
+    if (extending)
+    {
+        fl[0] = 700.0f;
+        fr[0] = 700.0f;
+        ++jump_ticks_;
+    }
+    else
+    {
+        fl[0] = l.len_control(cfg_.lmin) - ll.fs_;
+        fr[0] = r.len_control(cfg_.lmin) - rl.fs_;
+        ++jump_air_ticks_;
+        if (jump_air_ticks_ > 1200U)
+        {
+            target_len_ = cfg_.lmin;
+            len_slope_.set_default(ll.len_);
+            state_ = chassis_state::normal;
+            flying_ = false;
+            jump_ticks_ = 0;
+            jump_air_ticks_ = 0;
+        }
+    }
+    if (!extending)
+    {
+        twl = twr = 0.0f;
+    }
+}
+
+void chassis_fsm::step_gostair(const fsm_inputs& in, float fl[2], float fr[2], float& twl, float& twr)
+{
+    auto& l = in.left;
+    auto& r = in.right;
+    fl[0] = 0.0f;
+    fr[0] = 0.0f;
+    fl[1] = l.phi_control(k_pi, cfg_.fsm_pid.flatten_high.kp,
+                          cfg_.fsm_pid.flatten_high.kd,
+                          cfg_.fsm_pid.flatten_high.slope, true);
+    fr[1] = r.phi_control(k_pi, cfg_.fsm_pid.flatten_high.kp,
+                          cfg_.fsm_pid.flatten_high.kd,
+                          cfg_.fsm_pid.flatten_high.slope, true);
+    twl = twr = 0.0f;
+
+    if (l.link().flat_ && r.link().flat_)
+    {
+        state_ = chassis_state::neutral;
+        going_stair_ = false;
+        in.left.delta_init_ = false;
+        in.right.delta_init_ = false;
+    }
+}
+
+}  // namespace controller

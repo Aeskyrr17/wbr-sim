@@ -47,6 +47,8 @@ struct msg_cmd_t
     float dyaw = 0.0f;
     bool move = false;
     bool spin = false;
+    bool jump = false;
+    bool stair = false;
 };
 
 struct msg_ctrl_t
@@ -94,6 +96,9 @@ struct input_snapshot_t
     bool e = false;
     bool space = false;
     bool f = false;
+    bool enter = false;
+    bool jump = false;
+    bool stair = false;
 };
 
 struct sim_reset_t
@@ -171,4 +176,3 @@ struct msg_log_t
 };
 
 }  // namespace controller
-

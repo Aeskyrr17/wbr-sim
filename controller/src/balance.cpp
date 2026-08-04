@@ -187,6 +187,10 @@ void command_fusion::reset(const chassis_config& cfg)
         move_enabled_ = false;
         space_prev_ = false;
         space_armed_ = false;
+        enter_prev_ = false;
+        enter_armed_ = false;
+        jump_prev_ = false;
+        stair_prev_ = false;
         yaw_slope_.set_default(0.0f);
         yaw_slope_.set_path(0.006f);
         len_target_ = cfg.lmin;
@@ -250,18 +254,27 @@ void command_fusion::update(const input_snapshot_t& input, const msg_pendulum_t&
             len_target_ = cfg.lmax;
         }
 
-        if (!space_armed_)
+        if (!enter_armed_)
         {
-            if (!input.space)
+            if (!input.enter)
             {
-                space_armed_ = true;
+                enter_armed_ = true;
             }
         }
-        else if (input.space && !space_prev_)
+        else if (input.enter && !enter_prev_)
         {
             move_enabled_ = !move_enabled_;
         }
-        space_prev_ = input.space;
+        enter_prev_ = input.enter;
+
+        // Space is a direct, edge-triggered jump command.  It is intentionally
+        // independent of the normal walking enable latch.
+        msg_.jump = input.jump && !jump_prev_;
+        // The FSM treats stair as a command edge and owns the persistent
+        // stair-climbing state, matching the wbr_2026 controller.
+        msg_.stair = input.stair && !stair_prev_;
+        jump_prev_ = input.jump;
+        stair_prev_ = input.stair;
 
         msg_.move = move_enabled_;
         msg_.dyaw = yaw_slope_.value();
@@ -287,4 +300,3 @@ const msg_cmd_t& command_fusion::msg() const
 { return msg_; }
 
 }  // namespace controller
-

@@ -60,6 +60,10 @@ private:
 
     void step_spin(const fsm_inputs& in, float fl[2], float fr[2], float& twl, float& twr);
 
+    void step_jump(const fsm_inputs& in, float fl[2], float fr[2], float& twl, float& twr);
+
+    void step_gostair(const fsm_inputs& in, float fl[2], float fr[2], float& twl, float& twr);
+
     chassis_config cfg_ = k_default_chassis;
     chassis_state state_ = chassis_state::relax;
     lqr_solver lqr_;
@@ -74,7 +78,9 @@ private:
     std::uint32_t normal_exit_cnt_ = 0;
     bool flying_ = false;
     bool going_stair_ = false;
+    std::uint32_t jump_ticks_ = 0;
+    std::uint32_t jump_air_ticks_ = 0;
+    float jump_yaw_ = 0.0f;
 };
 
 }  // namespace controller
-

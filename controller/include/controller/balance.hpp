@@ -60,6 +60,10 @@ private:
     bool move_enabled_ = false;
     bool space_prev_ = false;
     bool space_armed_ = false;
+    bool enter_prev_ = false;
+    bool enter_armed_ = false;
+    bool jump_prev_ = false;
+    bool stair_prev_ = false;
     bool yaw_ref_initialized_ = false;
     bool yaw_active_prev_ = false;
     slope yaw_slope_{0.0f, 0.006f};
@@ -67,4 +71,3 @@ private:
 };
 
 }  // namespace controller
-
