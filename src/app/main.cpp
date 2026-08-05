@@ -1,12 +1,14 @@
 #include "wbr_control/config.hpp"
 #include "wbr_control/control_loop.hpp"
 #include "wbr_control/transport.hpp"
+#include "wbr_control/visualizer.hpp"
 
 #include <wbr_control/controller/balance.hpp>
 #include <wbr_control/controller/chassis_fsm.hpp>
 #include <wbr_control/controller/imu_fusion.hpp>
 #include <wbr_control/controller/leg.hpp>
 
+#include <algorithm>
 #include <cstdio>
 #include <cstring>
 #include <filesystem>
@@ -44,6 +46,10 @@ int main(int argc, char** argv)
 
     wbr_control::transport transport;
     if (!transport.start(cfg.ipc_prefix)) return 1;
+    wbr_control::visualizer visualizer;
+    visualizer.start();
+    const int visualizer_divider_limit = std::max(1, static_cast<int>(cfg.control_hz / 50.0f + 0.5f));
+    int visualizer_divider = 0;
 
     controller::mahony_filter mahony;
     controller::command_fusion fusion;
@@ -75,7 +81,14 @@ int main(int argc, char** argv)
             left = controller::leg_controller(true, 0, 1, cfg.chassis);
             right = controller::leg_controller(false, 3, 4, cfg.chassis);
         }
-        transport.send(tick, wbr_control::run_controller(state, keyboard, cfg, mahony, fusion, pendulum,
-                                                          left, right, odometry, fsm));
+        wbr_control::telemetry sample{};
+        const auto command = wbr_control::run_controller(state, keyboard, cfg, mahony, fusion, pendulum,
+                                                          left, right, odometry, fsm, &sample);
+        if (++visualizer_divider >= visualizer_divider_limit)
+        {
+            visualizer_divider = 0;
+            visualizer.publish(sample);
+        }
+        transport.send(tick, command);
     }
 }

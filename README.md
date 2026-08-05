@@ -28,3 +28,11 @@ config/robots/               控制器自己的配置
 ```bash
 ./build/wbr_control -c config/robots/wbr.yaml
 ```
+
+启动后会在本地 `2000` 到 `2010` 端口中选择一个端口启动实时观测页面，终端会打印实际地址：
+
+```text
+visualizer: http://localhost:2000
+```
+
+浏览器打开该地址即可查看姿态、命令/里程计、腿部几何、气弹簧/接触力、虚拟力矩和电机力矩曲线。

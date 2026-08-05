@@ -27,7 +27,8 @@ robot_sdk::low_command run_controller(const robot_sdk::low_state& state, const r
                                       const config& cfg, controller::mahony_filter& mahony,
                                       controller::command_fusion& fusion, controller::msg_pendulum_t& pendulum,
                                       controller::leg_controller& left, controller::leg_controller& right,
-                                      controller::odometry& odometry, controller::chassis_fsm& fsm)
+                                      controller::odometry& odometry, controller::chassis_fsm& fsm,
+                                      telemetry* trace)
 {
     const float dt = cfg.chassis.control_dt;
     float accel[3] = {state.imu.accel[0], state.imu.accel[1], state.imu.accel[2]};
@@ -69,6 +70,45 @@ robot_sdk::low_command run_controller(const robot_sdk::low_state& state, const r
                              fsm.state() == controller::chassis_state::offground;
     if ((command.move || jump_active) && !cfg.chassis.force_relax)
         for (std::size_t i = 0; i < 6; ++i) result.motors[i].tau = output.motor.tau[i];
+
+    if (trace)
+    {
+        trace->time = state.time;
+        trace->pitch = ins.pitch;
+        trace->gyro_p = ins.gyro_p;
+        trace->x = odometry.x;
+        trace->v = odometry.v;
+        trace->az = odometry.az;
+        trace->cmd_x = command.x;
+        trace->cmd_v = command.v;
+        trace->cmd_len = command.len;
+        trace->l_len = left.link().len_;
+        trace->r_len = right.link().len_;
+        trace->l_dlen = left.link().dlen_;
+        trace->r_dlen = right.link().dlen_;
+        trace->l_alpha = left.link().alpha_;
+        trace->r_alpha = right.link().alpha_;
+        trace->l_phi = left.link().phi_;
+        trace->r_phi = right.link().phi_;
+        trace->l_n = left.link().n_;
+        trace->r_n = right.link().n_;
+        trace->n_total = inputs.n_total;
+        trace->l_fs = left.link().fs_;
+        trace->r_fs = right.link().fs_;
+        trace->Tl0 = output.ctrl.Tl[0];
+        trace->Tl1 = output.ctrl.Tl[1];
+        trace->Tr0 = output.ctrl.Tr[0];
+        trace->Tr1 = output.ctrl.Tr[1];
+        trace->Twl = output.ctrl.Twl;
+        trace->Twr = output.ctrl.Twr;
+        trace->fsm = static_cast<std::uint8_t>(fsm.state());
+        trace->cmd_move = command.move;
+        for (std::size_t i = 0; i < 6; ++i)
+        {
+            trace->motor_tau[i] = state.motors[i].tau_est;
+            trace->motor_cmd_tau[i] = result.motors[i].tau;
+        }
+    }
     return result;
 }
 

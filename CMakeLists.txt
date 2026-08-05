@@ -26,6 +26,7 @@ add_library(wbr_controller_core
   src/config/config.cpp
   src/input/input_mapper.cpp
   src/control/control_loop.cpp
+  src/visualizer/visualizer.cpp
 )
 target_include_directories(wbr_controller_core PUBLIC
   ${CMAKE_CURRENT_SOURCE_DIR}/include
