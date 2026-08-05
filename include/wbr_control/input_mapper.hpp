@@ -1,6 +1,6 @@
 #pragma once
 
-#include "controller/msgs.hpp"
+#include "wbr_control/controller/msgs.hpp"
 #include <robot_sdk/types.hpp>
 
 namespace wbr_control

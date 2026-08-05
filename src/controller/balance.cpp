@@ -1,4 +1,4 @@
-#include "controller/balance.hpp"
+#include "wbr_control/controller/balance.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -273,6 +273,9 @@ void command_fusion::update(const input_snapshot_t& input, const msg_pendulum_t&
         // The FSM treats stair as a command edge and owns the persistent
         // stair-climbing state, matching the wbr_2026 controller.
         msg_.stair = input.stair && !stair_prev_;
+        // Shift is a level command: hold it to use the spin LQR and release it
+        // to return to the normal controller.
+        msg_.spin = input.shift;
         jump_prev_ = input.jump;
         stair_prev_ = input.stair;
 

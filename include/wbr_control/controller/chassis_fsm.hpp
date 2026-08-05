@@ -1,10 +1,10 @@
 #pragma once
 
-#include "controller/balance.hpp"
-#include "controller/config.hpp"
-#include "controller/leg.hpp"
-#include "controller/math.hpp"
-#include "controller/msgs.hpp"
+#include "wbr_control/controller/balance.hpp"
+#include "wbr_control/controller/config.hpp"
+#include "wbr_control/controller/leg.hpp"
+#include "wbr_control/controller/math.hpp"
+#include "wbr_control/controller/msgs.hpp"
 
 #include <cmath>
 #include <cstdint>

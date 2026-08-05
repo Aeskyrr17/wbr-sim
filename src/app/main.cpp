@@ -2,10 +2,10 @@
 #include "wbr_control/control_loop.hpp"
 #include "wbr_control/transport.hpp"
 
-#include <controller/balance.hpp>
-#include <controller/chassis_fsm.hpp>
-#include <controller/imu_fusion.hpp>
-#include <controller/leg.hpp>
+#include <wbr_control/controller/balance.hpp>
+#include <wbr_control/controller/chassis_fsm.hpp>
+#include <wbr_control/controller/imu_fusion.hpp>
+#include <wbr_control/controller/leg.hpp>
 
 #include <cstdio>
 #include <cstring>

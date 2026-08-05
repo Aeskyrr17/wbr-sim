@@ -1,6 +1,6 @@
 # wbr_control
 
-WBR 的唯一控制器工程。控制器源码位于本项目的 `controller/`，
+WBR 的唯一控制器工程。控制器源码位于本项目的 `src/controller/`，
 `wbr_control` executable 通过
 `robot_sdk::low_state`、`robot_sdk::keyboard_state` 和
 `robot_sdk::low_command` 与设备交互；MuJoCo/eCAL 只出现在 transport
@@ -12,8 +12,9 @@ SDK 的 eCAL transport，嵌入式运行时替换为嵌入式 backend。
 目录职责：
 
 ```text
-controller/                  WBR 控制算法本体
-include/wbr_control/         控制器应用层接口
+include/wbr_control/         控制器全部公开头文件
+include/wbr_control/controller/ WBR 控制算法接口
+src/controller/              WBR 控制算法实现
 src/app/                     进程入口和生命周期
 src/config/                  控制参数解析
 src/control/                 SDK 状态到 WBR 控制算法的执行桥接

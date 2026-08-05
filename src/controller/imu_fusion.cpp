@@ -1,4 +1,4 @@
-#include "controller/imu_fusion.hpp"
+#include "wbr_control/controller/imu_fusion.hpp"
 
 #include <cmath>
 
@@ -161,4 +161,3 @@ void mahony_filter::update_euler()
     }
 
 }  // namespace controller
-

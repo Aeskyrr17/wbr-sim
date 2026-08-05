@@ -33,6 +33,7 @@ bool load_config(const std::string& path, config& out, std::string& error)
         if (control)
         {
             out.chassis.force_relax = control["force_relax"].as<bool>(false);
+            out.chassis.imu_offset_x = control["imu_offset_x"].as<float>(out.chassis.imu_offset_x);
             if (control["command"])
             {
                 out.chassis.max_cmd_velocity = control["command"]["max_velocity"].as<float>(out.chassis.max_cmd_velocity);
@@ -66,4 +67,3 @@ bool load_config(const std::string& path, config& out, std::string& error)
     catch (const std::exception& ex) { error = ex.what(); return false; }
 }
 }  // namespace wbr_control
-

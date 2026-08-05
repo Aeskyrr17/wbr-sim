@@ -1,6 +1,6 @@
 #pragma once
 
-#include "controller/msgs.hpp"
+#include "wbr_control/controller/msgs.hpp"
 
 #include <cstdint>
 
@@ -49,14 +49,14 @@ struct fsm_pid_config
 
 struct fsm_guards
 {
-    // |alpha| below this for enter_normal_ticks -> NEUTRAL to NORMAL (default looser than link neutral_=0.5)
-    float enter_normal_alpha = 0.58f;
+    // |alpha| below this for enter_normal_ticks -> NEUTRAL to NORMAL
+    float enter_normal_alpha = 0.5f;
     std::uint32_t enter_normal_ticks = 8;
     // Sustained alpha above this for exit_relax_ticks -> NORMAL to RELAX
     float exit_relax_alpha = 1.05f;
     std::uint32_t exit_relax_ticks = 250;
     // Off-ground detection only after this many NORMAL ticks (startup grace)
-    std::uint32_t offground_min_air_ticks = 800;
+    std::uint32_t offground_min_air_ticks = 500;
 };
 
 struct chassis_config
@@ -72,14 +72,23 @@ struct chassis_config
     float mwheel = 0.21f;
     float tk_wheel = 1400.0f;
     float thip_max = 40.0f;
-    float twheel_max = 5.2f;
+    float twheel_max = 10.0f;
     float gff = 67.865f;
-    float fspring = 450.0f;
-    float dspring1 = 0.03f;
-    float dspring2 = 0.05f;
-    float ang_spring = 0.2164f;
+    // MJCF gas-spring model: F(L) = 450 + 1800 * (L - 0.120) - 40 * Ldot,
+    // clamped to the actuator's 450..585 N working range.
+    float spring_force_min = 450.0f;
+    float spring_force_max = 585.0f;
+    float spring_stiffness = 1800.0f;
+    float spring_damping = 40.0f;
+    float spring_length_min = 0.120f;
+    float spring_length_max = 0.195f;
+    // Sagittal-plane coordinates of the MJCF spring sites in local link
+    // frames: (x, z), metres.
+    float spring_p1[2] = {-0.0124237864f, -0.0458464778f};
+    float spring_p2[2] = {0.04321618f, -0.02514666f};
     float alpha_eq_coeff[3] = {0.280918f, -1.101757f, 1.232768f};
-    float imu_offset_x = 0.0f;
+    // Centrifugal acceleration compensation used by the target STM32 controller.
+    float imu_offset_x = 0.2f;
     float control_dt = 0.001f;
     float max_cmd_velocity = 0.8f;
     float max_cmd_yaw_rate = 1.5f;
@@ -110,4 +119,3 @@ struct imu_sim_config
 };
 
 }  // namespace controller
-

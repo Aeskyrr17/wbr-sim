@@ -99,6 +99,7 @@ struct input_snapshot_t
     bool enter = false;
     bool jump = false;
     bool stair = false;
+    bool shift = false;
 };
 
 struct sim_reset_t

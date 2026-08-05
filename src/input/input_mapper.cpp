@@ -5,6 +5,10 @@ namespace wbr_control
 
 controller::input_snapshot_t map_keyboard(const robot_sdk::keyboard_state& keyboard)
 {
+    // GLFW key codes are used by the simulator input bridge.  robot_sdk does
+    // not yet expose modifier keys in key_code, so accept either Shift key.
+    constexpr int left_shift = 340;
+    constexpr int right_shift = 344;
     controller::input_snapshot_t out{};
     out.w = keyboard.is_down(robot_sdk::key_code::w);
     out.s = keyboard.is_down(robot_sdk::key_code::s);
@@ -16,6 +20,7 @@ controller::input_snapshot_t map_keyboard(const robot_sdk::keyboard_state& keybo
     out.enter = keyboard.is_down(robot_sdk::key_code::enter);
     out.jump = keyboard.is_down(robot_sdk::key_code::space);
     out.stair = keyboard.is_down(robot_sdk::key_code::g);
+    out.shift = keyboard.is_down(left_shift) || keyboard.is_down(right_shift);
     return out;
 }
 

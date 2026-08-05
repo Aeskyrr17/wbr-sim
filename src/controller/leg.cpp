@@ -1,4 +1,4 @@
-#include "controller/leg.hpp"
+#include "wbr_control/controller/leg.hpp"
 
 #include <cmath>
 
@@ -109,6 +109,7 @@ void link_solver::solve(float pitch, float dpitch, float az, const motor_feedbac
         const float qdot[2] = {dphi1, dphi4};
         float xdot[2] = {};
         vmc_vel_cal(qdot, xdot);
+        calc_spring_force(dphi1, dphi4);
 
         len_ = len_kin_;
         dlen_ = xdot[0];
@@ -147,10 +148,23 @@ void link_solver::solve(float pitch, float dpitch, float az, const motor_feedbac
                          len_ * ddalpha * sin_alpha + len_ * dalpha_ * dalpha_ * cos_alpha;
         n_ = p + cfg_.mwheel * k_gravity + cfg_.mwheel * zw;
 
-        neutral_ = std::fabs(alpha_) < 0.6f;
+        neutral_ = std::fabs(alpha_) < 0.5f;
         flat_ = (phi_ >= 2.0f && phi_ <= 3.1f);
         prev_dlen_ = dlen_;
         prev_dalpha_ = dalpha_;
+    }
+
+void link_solver::reset_tracking()
+{
+        prev_dlen_ = 0.0f;
+        prev_dalpha_ = 0.0f;
+        last_phi_ = phi_kin_;
+        total_phi_ = phi_kin_;
+        phi_init_ = false;
+        fs_ = 0.0f;
+        n_ = 0.0f;
+        flat_ = false;
+        neutral_ = false;
     }
 
 void link_solver::vmc_cal(const float f[2], float t[2]) const
@@ -211,21 +225,20 @@ void link_solver::resolve(float phi1, float phi4)
         jt_inv_mat_[2] = sin02 * len_kin_ / (sin12 * cfg_.l1);
         jt_inv_mat_[3] = -sin03 * len_kin_ / (sin34 * cfg_.l1);
 
-        calc_spring_force();
     }
 
-void link_solver::calc_spring_force()
+void link_solver::calc_spring_force(float dphi1, float dphi4)
 {
-        const float ang_p = phi1_ + cfg_.ang_spring - k_pi * 0.5f;
-        const float px = cfg_.dspring1 * std::cos(ang_p);
-        const float py = cfg_.dspring1 * std::sin(ang_p);
-
         const float cos1 = std::cos(phi1_);
         const float sin1 = std::sin(phi1_);
         const float cos2 = std::cos(u2_);
         const float sin2 = std::sin(u2_);
-        const float qx = cfg_.l1 * cos1 + cfg_.dspring2 * cos2;
-        const float qy = cfg_.l1 * sin1 + cfg_.dspring2 * sin2;
+        const float px = cos1 * cfg_.spring_p1[0] - sin1 * cfg_.spring_p1[1];
+        const float py = sin1 * cfg_.spring_p1[0] + cos1 * cfg_.spring_p1[1];
+        const float qx_rel = cos2 * cfg_.spring_p2[0] - sin2 * cfg_.spring_p2[1];
+        const float qy_rel = sin2 * cfg_.spring_p2[0] + cos2 * cfg_.spring_p2[1];
+        const float qx = cfg_.l1 * cos1 + qx_rel;
+        const float qy = cfg_.l1 * sin1 + qy_rel;
 
         const float dpqx = qx - px;
         const float dpqy = qy - py;
@@ -236,10 +249,7 @@ void link_solver::calc_spring_force()
             return;
         }
 
-        const float fsx = cfg_.fspring * dpqx / ls;
-        const float fsy = cfg_.fspring * dpqy / ls;
-
-        const float s23 = std::sin(u3_ - u2_);
+        const float s23 = std::sin(u2_ - u3_);
         if (std::fabs(s23) < 0.05f)
         {
             fs_ = 0.0f;
@@ -250,17 +260,27 @@ void link_solver::calc_spring_force()
         const float dphi2_dphi1 = cfg_.l1 * std::sin(u3_ - phi1_) * inv_l2s23;
         const float dphi2_dphi4 = cfg_.l1 * std::sin(phi4_ - u3_) * inv_l2s23;
 
-        const float dpx_d1 = -cfg_.dspring1 * std::sin(ang_p);
-        const float dpy_d1 = cfg_.dspring1 * std::cos(ang_p);
-        const float dqx_d1 = -cfg_.l1 * sin1 - cfg_.dspring2 * sin2 * dphi2_dphi1;
-        const float dqy_d1 = cfg_.l1 * cos1 + cfg_.dspring2 * cos2 * dphi2_dphi1;
-        const float dqx_d4 = -cfg_.dspring2 * sin2 * dphi2_dphi4;
-        const float dqy_d4 = cfg_.dspring2 * cos2 * dphi2_dphi4;
+        const float dpx_d1 = -py;
+        const float dpy_d1 = px;
+        const float dqx_d1 = -cfg_.l1 * sin1 - qy_rel * dphi2_dphi1;
+        const float dqy_d1 = cfg_.l1 * cos1 + qx_rel * dphi2_dphi1;
+        const float dqx_d4 = -qy_rel * dphi2_dphi4;
+        const float dqy_d4 = qx_rel * dphi2_dphi4;
 
         const float ddx_d1 = dqx_d1 - dpx_d1;
         const float ddy_d1 = dqy_d1 - dpy_d1;
+        const float ddx_d4 = dqx_d4;
+        const float ddy_d4 = dqy_d4;
+        const float dls = (dpqx * (ddx_d1 * dphi1 + ddx_d4 * dphi4) +
+                           dpqy * (ddy_d1 * dphi1 + ddy_d4 * dphi4)) / ls;
+        const float spring_force = clamp(cfg_.spring_force_min +
+                                             cfg_.spring_stiffness * (ls - cfg_.spring_length_min) -
+                                             cfg_.spring_damping * dls,
+                                         cfg_.spring_force_min, cfg_.spring_force_max);
+        const float fsx = spring_force * dpqx / ls;
+        const float fsy = spring_force * dpqy / ls;
         const float tau_s1 = fsx * ddx_d1 + fsy * ddy_d1;
-        const float tau_s4 = fsx * dqx_d4 + fsy * dqy_d4;
+        const float tau_s4 = fsx * ddx_d4 + fsy * ddy_d4;
 
         fs_ = jt_inv_mat_[0] * tau_s1 + jt_inv_mat_[1] * tau_s4;
     }
@@ -304,6 +324,7 @@ const link_solver& leg_controller::link() const
 void leg_controller::relax()
 {
         delta_init_ = false;
+        link_.reset_tracking();
         len_pd_.clear();
         phi_pd_.clear();
     }
@@ -362,4 +383,3 @@ void leg_controller::tune_len_pd(float kp, float ki, float kd)
 { len_pd_.tuning(kp, ki, kd); }
 
 }  // namespace controller
-

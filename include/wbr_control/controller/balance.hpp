@@ -1,10 +1,10 @@
 #pragma once
 
-#include "controller/config.hpp"
-#include "controller/lqr_coeffs.hpp"
-#include "controller/math.hpp"
-#include "controller/msgs.hpp"
-#include "controller/leg.hpp"
+#include "wbr_control/controller/config.hpp"
+#include "wbr_control/controller/lqr_coeffs.hpp"
+#include "wbr_control/controller/math.hpp"
+#include "wbr_control/controller/msgs.hpp"
+#include "wbr_control/controller/leg.hpp"
 
 #include <cmath>
 #include <cstring>

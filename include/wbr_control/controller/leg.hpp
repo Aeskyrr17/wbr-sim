@@ -1,8 +1,8 @@
 #pragma once
 
-#include "controller/config.hpp"
-#include "controller/math.hpp"
-#include "controller/msgs.hpp"
+#include "wbr_control/controller/config.hpp"
+#include "wbr_control/controller/math.hpp"
+#include "wbr_control/controller/msgs.hpp"
 
 #include <cmath>
 
@@ -71,6 +71,9 @@ public:
     //   Motor tau — MuJoCo actuator sign; hip/wheel scaled by reverse only in apply_torque()
     void solve(float pitch, float dpitch, float az, const motor_feedback& j1, const motor_feedback& j4);
 
+    // Restart the accumulated pendulum angle and numerical derivatives after relax.
+    void reset_tracking();
+
     void vmc_cal(const float f[2], float t[2]) const;
 
     float phi_ = 0.0f;
@@ -91,7 +94,7 @@ public:
 private:
     void resolve(float phi1, float phi4);
 
-    void calc_spring_force();
+    void calc_spring_force(float dphi1, float dphi4);
 
     void vmc_rev_cal(float f[2], const float t[2]) const;
 
@@ -156,4 +159,3 @@ private:
 };
 
 }  // namespace controller
-

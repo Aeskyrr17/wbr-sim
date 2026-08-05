@@ -19,16 +19,15 @@ if(NOT TARGET robot_sdk_ecal)
 endif()
 
 add_library(wbr_controller_core
-  controller/src/balance.cpp
-  controller/src/chassis_fsm.cpp
-  controller/src/imu_fusion.cpp
-  controller/src/leg.cpp
+  src/controller/balance.cpp
+  src/controller/chassis_fsm.cpp
+  src/controller/imu_fusion.cpp
+  src/controller/leg.cpp
   src/config/config.cpp
   src/input/input_mapper.cpp
   src/control/control_loop.cpp
 )
 target_include_directories(wbr_controller_core PUBLIC
-  ${CMAKE_CURRENT_SOURCE_DIR}/controller/include
   ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 target_link_libraries(wbr_controller_core PUBLIC robot_sdk::robot_sdk yaml-cpp Threads::Threads)

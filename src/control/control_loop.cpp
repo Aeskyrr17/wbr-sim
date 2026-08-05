@@ -30,9 +30,11 @@ robot_sdk::low_command run_controller(const robot_sdk::low_state& state, const r
                                       controller::odometry& odometry, controller::chassis_fsm& fsm)
 {
     const float dt = cfg.chassis.control_dt;
-    mahony.update(state.imu.gyro[0], state.imu.gyro[1], state.imu.gyro[2], state.imu.accel[0], state.imu.accel[1],
-                  state.imu.accel[2], dt);
-    const auto ins = make_ins(state, mahony.attitude);
+    float accel[3] = {state.imu.accel[0], state.imu.accel[1], state.imu.accel[2]};
+    accel[0] += cfg.chassis.imu_offset_x * state.imu.gyro[2] * state.imu.gyro[2];
+    mahony.update(state.imu.gyro[0], state.imu.gyro[1], state.imu.gyro[2], accel[0], accel[1], accel[2], dt);
+    auto ins = make_ins(state, mahony.attitude);
+    std::memcpy(ins.accel, accel, sizeof(ins.accel));
     fusion.update(map_keyboard(keyboard), pendulum, ins, cfg.chassis, dt);
     const auto& command = fusion.msg();
 

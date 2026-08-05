@@ -1,6 +1,6 @@
 #pragma once
 
-#include "controller/config.hpp"
+#include "wbr_control/controller/config.hpp"
 
 #include <string>
 
