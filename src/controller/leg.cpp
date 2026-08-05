@@ -149,7 +149,7 @@ void link_solver::solve(float pitch, float dpitch, float az, const motor_feedbac
         n_ = p + cfg_.mwheel * k_gravity + cfg_.mwheel * zw;
 
         neutral_ = std::fabs(alpha_) < 0.5f;
-        flat_ = (phi_ >= 2.0f && phi_ <= 3.1f);
+        flat_ = (phi_ >= 2.5f && phi_ <= 3.1f);
         prev_dlen_ = dlen_;
         prev_dalpha_ = dalpha_;
     }

@@ -49,12 +49,12 @@ struct fsm_pid_config
 
 struct fsm_guards
 {
-    // |alpha| below this for enter_normal_ticks -> NEUTRAL to NORMAL
+    // Match the firmware: neutral legs enter NORMAL immediately.
     float enter_normal_alpha = 0.5f;
-    std::uint32_t enter_normal_ticks = 8;
-    // Sustained alpha above this for exit_relax_ticks -> NORMAL to RELAX
-    float exit_relax_alpha = 1.05f;
-    std::uint32_t exit_relax_ticks = 250;
+    std::uint32_t enter_normal_ticks = 1;
+    // Match the firmware: either alpha >= 0.8 immediately returns to RELAX.
+    float exit_relax_alpha = 0.8f;
+    std::uint32_t exit_relax_ticks = 1;
     // Off-ground detection only after this many NORMAL ticks (startup grace)
     std::uint32_t offground_min_air_ticks = 500;
 };

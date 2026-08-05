@@ -23,9 +23,9 @@ control:
     neutral: {kp: 30, kd: 10, slope: 0.003}
   fsm:
     enter_normal_alpha: 0.5
-    enter_normal_ticks: 8
-    exit_relax_alpha: 1.05
-    exit_relax_ticks: 250
+    enter_normal_ticks: 1
+    exit_relax_alpha: 0.8
+    exit_relax_ticks: 1
     offground_min_air_ticks: 500
 
 keyboard_bindings:

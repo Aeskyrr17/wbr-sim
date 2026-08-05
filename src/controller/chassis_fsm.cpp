@@ -197,8 +197,19 @@ void chassis_fsm::step_flatten(const fsm_inputs& in, fsm_outputs& out, float fl[
 
         const auto& fh = cfg_.fsm_pid.flatten_high;
         const auto& flw = cfg_.fsm_pid.flatten_low;
+        const bool left_flat = l.link().flat_;
+        const bool right_flat = r.link().flat_;
 
-        if (l.link().flat_)
+        // Firmware transition: once both legs are in the upright phi window,
+        // move directly to NEUTRAL before applying the leg-length loop.
+        if (l.link().phi_ >= 0.7f && l.link().phi_ <= 1.4f &&
+            r.link().phi_ >= 0.7f && r.link().phi_ <= 1.4f)
+        {
+            state_ = chassis_state::neutral;
+            return;
+        }
+
+        if (left_flat)
         {
             fl[0] = fl[1] = 0.0f;
             l.relax();
@@ -213,7 +224,7 @@ void chassis_fsm::step_flatten(const fsm_inputs& in, fsm_outputs& out, float fl[
             fl[1] = l.phi_control(k_pi, flw.kp, flw.kd, flw.slope, false);
         }
 
-        if (r.link().flat_)
+        if (right_flat)
         {
             fr[0] = fr[1] = 0.0f;
             r.relax();
@@ -230,7 +241,9 @@ void chassis_fsm::step_flatten(const fsm_inputs& in, fsm_outputs& out, float fl[
 
         fl[0] = fr[0] = 0.0f;
         twl = twr = in.cmd.v > 0.0f ? 1.5f : 0.0f;
-        if (l.link().flat_ && r.link().flat_)
+        // relax() clears link_.flat_, so use the state sampled before the
+        // per-leg reset above when deciding whether to enter neutral.
+        if (left_flat && right_flat)
         {
             state_ = chassis_state::neutral;
         }
@@ -296,11 +309,10 @@ void chassis_fsm::step_normal(const fsm_inputs& in, fsm_outputs& out, float pitc
 
         lqr_.mode = ((ll.len_ + rl.len_) * 0.5f > cfg_.lswitch) ? lqr_mode::high : lqr_mode::low;
         lqr_.update(ll.len_, rl.len_, ref_x_, in.observed_x, cfg_);
-        const float lqr_blend = std::min(1.0f, static_cast<float>(air_protect_cnt_) / 400.0f);
-        twl = lqr_.tout[0] * lqr_blend;
-        twr = lqr_.tout[1] * lqr_blend;
-        fl[1] = lqr_.tout[2] * lqr_blend;
-        fr[1] = lqr_.tout[3] * lqr_blend;
+        twl = lqr_.tout[0];
+        twr = lqr_.tout[1];
+        fl[1] = lqr_.tout[2];
+        fr[1] = lqr_.tout[3];
 
         roll_pd_.ref = 0.0f;
         roll_pd_.fdb = in.ins.roll;
