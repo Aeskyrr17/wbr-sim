@@ -1,0 +1,3 @@
+mjviser==0.0.17
+mujoco-core==4.0.1
+viser==1.1.1
