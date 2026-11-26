@@ -1,0 +1,2217 @@
+{
+  "source": {
+    "repository": "https://github.com/shiuhou/scene",
+    "commit_date": "2026-10-16T21:45:56+08:00",
+    "subject": "Add RMUC2027 V1 CAD model",
+    "files": {
+      "RMUC2027_V1.step": {
+        "size_bytes": 659052845
+      },
+      "RMUC2027_V1.SLDASM": {
+        "size_bytes": 347161849
+      }
+    },
+    "license": "No license file was present in the source repository; preserve upstream ownership and verify permission before redistribution."
+  },
+  "conversion": {
+    "reader": "OpenCascade STEPControl_Reader",
+    "cad_units": "millimetres",
+    "runtime_units": "metres",
+    "cad_axes": "preserved",
+    "linear_deflection_mm": 5.0,
+    "angular_deflection_rad": 0.5,
+    "tessellated_triangles": 3530619,
+    "quadric_decimation_ratio": 0.2,
+    "runtime_triangles": 706123
+  },
+  "cad_audit": {
+    "placed_solid_occurrences": 629,
+    "faces_outside_solids": 57888,
+    "bounds_mm": [
+      [
+        -13999.988846843245,
+        -6377.22189523,
+        -1941.343676495
+      ],
+      [
+        14000.003260053249,
+        9625.90924823,
+        1857.343670365489
+      ]
+    ],
+    "limitations": "Bounds and occurrence counts come from STEPControl_Reader placement inventory; no field labels or collision semantics were inferred."
+  },
+  "semantics": {
+    "visual": "PASS: original field meshes unchanged; 118 explicit user-requested side closure pieces added. Visual openings are sealed while robot tunnels remain open in sampled passage checks.",
+    "collision": "PASS within declared sampled 6 mm tolerance: dense source-face centroids, top/four-side rays, repair hull surface samples, all 18303 repair contact probes; 224 bounded tunnel rays unchanged. See collision_model.validation and limits.",
+    "targets": "NOT_RUN: no target or gameplay semantics are present in the source CAD",
+    "runtime": "PASS: standalone directory compiled and ten dynamic spheres stepped at 2 ms on MuJoCo 3.15.0; static fusion preserves all geom/site world transforms."
+  },
+  "visual_update": {
+    "source_package": "RMUC2027_MuJoCo_V1.zip (user supplied)",
+    "mesh_count": 131,
+    "triangle_count": 3488788,
+    "mesh_files": [
+      {
+        "file": "visual_000.msh",
+        "size_bytes": 3256
+      },
+      {
+        "file": "visual_001.msh",
+        "size_bytes": 6522124
+      },
+      {
+        "file": "visual_002.msh",
+        "size_bytes": 147088
+      },
+      {
+        "file": "visual_003.msh",
+        "size_bytes": 3256
+      },
+      {
+        "file": "visual_004.msh",
+        "size_bytes": 455764
+      },
+      {
+        "file": "visual_005.msh",
+        "size_bytes": 42664
+      },
+      {
+        "file": "visual_006.msh",
+        "size_bytes": 49648
+      },
+      {
+        "file": "visual_007.msh",
+        "size_bytes": 49648
+      },
+      {
+        "file": "visual_008.msh",
+        "size_bytes": 3618364
+      },
+      {
+        "file": "visual_009.msh",
+        "size_bytes": 6433636
+      },
+      {
+        "file": "visual_010.msh",
+        "size_bytes": 60808
+      },
+      {
+        "file": "visual_011.msh",
+        "size_bytes": 5152
+      },
+      {
+        "file": "visual_012.msh",
+        "size_bytes": 1504
+      },
+      {
+        "file": "visual_013.msh",
+        "size_bytes": 539548
+      },
+      {
+        "file": "visual_014.msh",
+        "size_bytes": 13648
+      },
+      {
+        "file": "visual_015.msh",
+        "size_bytes": 151408
+      },
+      {
+        "file": "visual_016.msh",
+        "size_bytes": 65440
+      },
+      {
+        "file": "visual_017.msh",
+        "size_bytes": 446944
+      },
+      {
+        "file": "visual_018.msh",
+        "size_bytes": 5225236
+      },
+      {
+        "file": "visual_019.msh",
+        "size_bytes": 344296
+      },
+      {
+        "file": "visual_020.msh",
+        "size_bytes": 19840
+      },
+      {
+        "file": "visual_021.msh",
+        "size_bytes": 79456
+      },
+      {
+        "file": "visual_022.msh",
+        "size_bytes": 101440
+      },
+      {
+        "file": "visual_023.msh",
+        "size_bytes": 73516
+      },
+      {
+        "file": "visual_024.msh",
+        "size_bytes": 79744
+      },
+      {
+        "file": "visual_025.msh",
+        "size_bytes": 63688
+      },
+      {
+        "file": "visual_026.msh",
+        "size_bytes": 1422040
+      },
+      {
+        "file": "visual_027.msh",
+        "size_bytes": 64912
+      },
+      {
+        "file": "visual_028.msh",
+        "size_bytes": 44224
+      },
+      {
+        "file": "visual_029.msh",
+        "size_bytes": 1555108
+      },
+      {
+        "file": "visual_030.msh",
+        "size_bytes": 1927516
+      },
+      {
+        "file": "visual_031.msh",
+        "size_bytes": 26476
+      },
+      {
+        "file": "visual_032.msh",
+        "size_bytes": 25576
+      },
+      {
+        "file": "visual_033.msh",
+        "size_bytes": 200572
+      },
+      {
+        "file": "visual_034.msh",
+        "size_bytes": 128716
+      },
+      {
+        "file": "visual_035.msh",
+        "size_bytes": 86032
+      },
+      {
+        "file": "visual_036.msh",
+        "size_bytes": 8776
+      },
+      {
+        "file": "visual_037.msh",
+        "size_bytes": 56740
+      },
+      {
+        "file": "visual_038.msh",
+        "size_bytes": 64180
+      },
+      {
+        "file": "visual_039.msh",
+        "size_bytes": 4636
+      },
+      {
+        "file": "visual_040.msh",
+        "size_bytes": 10240
+      },
+      {
+        "file": "visual_041.msh",
+        "size_bytes": 664
+      },
+      {
+        "file": "visual_042.msh",
+        "size_bytes": 50824
+      },
+      {
+        "file": "visual_043.msh",
+        "size_bytes": 64948
+      },
+      {
+        "file": "visual_044.msh",
+        "size_bytes": 44224
+      },
+      {
+        "file": "visual_045.msh",
+        "size_bytes": 1554496
+      },
+      {
+        "file": "visual_046.msh",
+        "size_bytes": 1927048
+      },
+      {
+        "file": "visual_047.msh",
+        "size_bytes": 26476
+      },
+      {
+        "file": "visual_048.msh",
+        "size_bytes": 25576
+      },
+      {
+        "file": "visual_049.msh",
+        "size_bytes": 200248
+      },
+      {
+        "file": "visual_050.msh",
+        "size_bytes": 128752
+      },
+      {
+        "file": "visual_051.msh",
+        "size_bytes": 86068
+      },
+      {
+        "file": "visual_052.msh",
+        "size_bytes": 8776
+      },
+      {
+        "file": "visual_053.msh",
+        "size_bytes": 56740
+      },
+      {
+        "file": "visual_054.msh",
+        "size_bytes": 64252
+      },
+      {
+        "file": "visual_055.msh",
+        "size_bytes": 4636
+      },
+      {
+        "file": "visual_056.msh",
+        "size_bytes": 10240
+      },
+      {
+        "file": "visual_057.msh",
+        "size_bytes": 664
+      },
+      {
+        "file": "visual_058.msh",
+        "size_bytes": 50824
+      },
+      {
+        "file": "visual_059.msh",
+        "size_bytes": 12616
+      },
+      {
+        "file": "visual_060.msh",
+        "size_bytes": 2632
+      },
+      {
+        "file": "visual_061.msh",
+        "size_bytes": 736
+      },
+      {
+        "file": "visual_062.msh",
+        "size_bytes": 2944
+      },
+      {
+        "file": "visual_063.msh",
+        "size_bytes": 448
+      },
+      {
+        "file": "visual_064.msh",
+        "size_bytes": 1984
+      },
+      {
+        "file": "visual_065.msh",
+        "size_bytes": 4540
+      },
+      {
+        "file": "visual_066.msh",
+        "size_bytes": 3731452
+      },
+      {
+        "file": "visual_067.msh",
+        "size_bytes": 3640
+      },
+      {
+        "file": "visual_068.msh",
+        "size_bytes": 160
+      },
+      {
+        "file": "visual_069.msh",
+        "size_bytes": 3506908
+      },
+      {
+        "file": "visual_070.msh",
+        "size_bytes": 113320
+      },
+      {
+        "file": "visual_071.msh",
+        "size_bytes": 53044
+      },
+      {
+        "file": "visual_072.msh",
+        "size_bytes": 337960
+      },
+      {
+        "file": "visual_073.msh",
+        "size_bytes": 12172
+      },
+      {
+        "file": "visual_074.msh",
+        "size_bytes": 2944
+      },
+      {
+        "file": "visual_075.msh",
+        "size_bytes": 2632
+      },
+      {
+        "file": "visual_076.msh",
+        "size_bytes": 544
+      },
+      {
+        "file": "visual_077.msh",
+        "size_bytes": 4540
+      },
+      {
+        "file": "visual_078.msh",
+        "size_bytes": 3731236
+      },
+      {
+        "file": "visual_079.msh",
+        "size_bytes": 3640
+      },
+      {
+        "file": "visual_080.msh",
+        "size_bytes": 160
+      },
+      {
+        "file": "visual_081.msh",
+        "size_bytes": 3505588
+      },
+      {
+        "file": "visual_082.msh",
+        "size_bytes": 113284
+      },
+      {
+        "file": "visual_083.msh",
+        "size_bytes": 52720
+      },
+      {
+        "file": "visual_084.msh",
+        "size_bytes": 337960
+      },
+      {
+        "file": "visual_085.msh",
+        "size_bytes": 504328
+      },
+      {
+        "file": "visual_086.msh",
+        "size_bytes": 858412
+      },
+      {
+        "file": "visual_087.msh",
+        "size_bytes": 42496
+      },
+      {
+        "file": "visual_088.msh",
+        "size_bytes": 352
+      },
+      {
+        "file": "visual_089.msh",
+        "size_bytes": 7216
+      },
+      {
+        "file": "visual_090.msh",
+        "size_bytes": 871828
+      },
+      {
+        "file": "visual_091.msh",
+        "size_bytes": 44944
+      },
+      {
+        "file": "visual_092.msh",
+        "size_bytes": 504088
+      },
+      {
+        "file": "visual_093.msh",
+        "size_bytes": 504148
+      },
+      {
+        "file": "visual_094.msh",
+        "size_bytes": 856576
+      },
+      {
+        "file": "visual_095.msh",
+        "size_bytes": 42496
+      },
+      {
+        "file": "visual_096.msh",
+        "size_bytes": 352
+      },
+      {
+        "file": "visual_097.msh",
+        "size_bytes": 7216
+      },
+      {
+        "file": "visual_098.msh",
+        "size_bytes": 868336
+      },
+      {
+        "file": "visual_099.msh",
+        "size_bytes": 44944
+      },
+      {
+        "file": "visual_100.msh",
+        "size_bytes": 504916
+      },
+      {
+        "file": "visual_101.msh",
+        "size_bytes": 3556
+      },
+      {
+        "file": "visual_102.msh",
+        "size_bytes": 520
+      },
+      {
+        "file": "visual_103.msh",
+        "size_bytes": 616
+      },
+      {
+        "file": "visual_104.msh",
+        "size_bytes": 3556
+      },
+      {
+        "file": "visual_105.msh",
+        "size_bytes": 520
+      },
+      {
+        "file": "visual_106.msh",
+        "size_bytes": 616
+      },
+      {
+        "file": "visual_107.msh",
+        "size_bytes": 1096
+      },
+      {
+        "file": "visual_108.msh",
+        "size_bytes": 18568
+      },
+      {
+        "file": "visual_109.msh",
+        "size_bytes": 2036128
+      },
+      {
+        "file": "visual_110.msh",
+        "size_bytes": 14920
+      },
+      {
+        "file": "visual_111.msh",
+        "size_bytes": 1096
+      },
+      {
+        "file": "visual_112.msh",
+        "size_bytes": 18568
+      },
+      {
+        "file": "visual_113.msh",
+        "size_bytes": 2032396
+      },
+      {
+        "file": "visual_114.msh",
+        "size_bytes": 14920
+      },
+      {
+        "file": "visual_115.msh",
+        "size_bytes": 981628
+      },
+      {
+        "file": "visual_116.msh",
+        "size_bytes": 4636
+      },
+      {
+        "file": "visual_117.msh",
+        "size_bytes": 60712
+      },
+      {
+        "file": "visual_118.msh",
+        "size_bytes": 83380
+      },
+      {
+        "file": "visual_119.msh",
+        "size_bytes": 1860124
+      },
+      {
+        "file": "visual_120.msh",
+        "size_bytes": 59848
+      },
+      {
+        "file": "visual_121.msh",
+        "size_bytes": 59800
+      },
+      {
+        "file": "visual_122.msh",
+        "size_bytes": 8272
+      },
+      {
+        "file": "visual_123.msh",
+        "size_bytes": 978952
+      },
+      {
+        "file": "visual_124.msh",
+        "size_bytes": 4636
+      },
+      {
+        "file": "visual_125.msh",
+        "size_bytes": 60712
+      },
+      {
+        "file": "visual_126.msh",
+        "size_bytes": 84124
+      },
+      {
+        "file": "visual_127.msh",
+        "size_bytes": 1858012
+      },
+      {
+        "file": "visual_128.msh",
+        "size_bytes": 59848
+      },
+      {
+        "file": "visual_129.msh",
+        "size_bytes": 60340
+      },
+      {
+        "file": "visual_130.msh",
+        "size_bytes": 8272
+      }
+    ],
+    "material_encoding": "per-geom display RGBA from user MuJoCo visual export; no texture files",
+    "visual_geom_count": 131,
+    "visual_contype": 0,
+    "visual_conaffinity": 0,
+    "runtime_xml": [
+      "model.xml",
+      "visual_assets.xml",
+      "visual_geoms.xml",
+      "collision_assets.xml",
+      "collision_geoms.xml"
+    ]
+  },
+  "dock_addition": {
+    "source_entry": "rm27_drone_mjcf/dock/model.xml",
+    "source_mesh": "rm27_drone_mjcf/dock/assets/rm27_dock_visual.obj",
+    "mesh_transform": "v_local = Rz(-45 degrees) * (v_source - [0.651751442,1.186726189,1.58]); metres",
+    "placement": "Two H-marked CAD platform centers measured from visual_020 vertices at z=1.6 m; XY = +/-(1.03237595,1.03237595); yaw=45 degrees",
+    "count": 2,
+    "collision_geoms_per_dock": 8,
+    "semantics": "Reuse legacy four-slot dock approximation; not an official CAD structure or certified contact model",
+    "validation": {
+      "mujoco_version": "3.12.0",
+      "clean_copy_load_forward_step": "PASS",
+      "egl_platform_alignment": "PASS",
+      "slot_contact_probes": 8,
+      "probe_radius_m": 0.015,
+      "steps": 1000,
+      "probe_settled_z_m": 1.7748256324590832,
+      "all_probes_contact_dock_bottom": true
+    }
+  },
+  "retired_collision_baseline": {
+    "method": "one axis-aligned bounding box per placed STEP solid",
+    "geom_count": 629,
+    "surface_audit": {
+      "load_seconds": 0.8917157249525189,
+      "ngeom": 788,
+      "top_samples": 11200,
+      "top_valid_samples": 11200,
+      "top_above_2cm": 10250,
+      "top_below_2cm": 180,
+      "top_p95_error_m": 0.5335134858894018,
+      "top_max_error_m": 2.7923528927114836,
+      "side_rays": 15400,
+      "side_visual_hits": 3726,
+      "side_missing_hits": 270,
+      "side_extra_hits": 732,
+      "side_over_2cm": 2854,
+      "side_p95_error_m": 11.05843947619281
+    },
+    "reason": "Whole-solid AABBs filled free space and omitted faces; replaced by convex partitions of actual visual surfaces."
+  },
+  "collision_model_baseline": {
+    "method": "convex partitions of bounded-error surface planes; finite centered shells",
+    "minimum_patch_area_m2": 0.001,
+    "maximum_plane_displacement_m": 0.001,
+    "shell_thickness_m": 0.005,
+    "outline_simplification_m": 0.002,
+    "minimum_hole_width_m": 0.01,
+    "collision_geoms": 41371,
+    "unique_collision_meshes": 27133,
+    "mesh_sharing_grid_m": 1e-05,
+    "box_fit_tolerance_m": 0.0001,
+    "contact_priority": 1,
+    "contact_solref": [
+      0.004,
+      1
+    ],
+    "source_layer": "visual_update.mesh_files, placed according to visual_geoms.xml; dock additions excluded",
+    "field_box_geoms": 3257,
+    "field_mesh_geoms": 38114,
+    "total_field_and_dock_geoms": 41387,
+    "contype": 1,
+    "conaffinity": 1,
+    "regenerator": "rm_uav_mujoco: python -m rm27_sim.simulation.field_collision MODEL OUTPUT",
+    "limits": "Minimum planar patches below 0.001 m^2 and some curved details omitted; small fastener holes filled; finite shell and silhouette effects remain. No exact CAD, whole-field certification or flight claim.",
+    "validation": {
+      "date": "2026-10-22",
+      "mode": "headless sphere contact and geometry audits; EGL appearance comparison",
+      "mujoco_version": "3.12.0",
+      "clean_directory_copy": true,
+      "timestep_s": 0.002,
+      "probe_radius_m": 0.015,
+      "drop_height_m": 1.0,
+      "drop_steps": 1000,
+      "normal_impact_speed_mps": 5.0,
+      "normal_impact_steps": 100,
+      "load_seconds": 156.41271270997822,
+      "ngeom": 41530,
+      "top_samples": 11200,
+      "top_valid_samples": 11200,
+      "top_above_2cm": 232,
+      "top_below_2cm": 13,
+      "top_p95_error_m": 0.0028822675793134245,
+      "top_max_error_m": 0.8678120225305568,
+      "side_rays": 15400,
+      "side_visual_hits": 3726,
+      "side_missing_hits": 8,
+      "side_extra_hits": 174,
+      "side_over_2cm": 375,
+      "side_p95_error_m": 0.09550393277659983,
+      "free_space": [
+        {
+          "point": [
+            5,
+            0,
+            0.1
+          ],
+          "contacts": 0
+        },
+        {
+          "point": [
+            -0.1,
+            0.5,
+            1.5
+          ],
+          "contacts": 0
+        }
+      ],
+      "ten_probe_1000_steps_seconds": 0.9404628840275109,
+      "drops": [
+        {
+          "position": [
+            5,
+            0,
+            -0.0010000039949744632
+          ],
+          "final_z": 0.013665789194921644,
+          "height_error": -0.00033420681010389204,
+          "contacts": 1
+        },
+        {
+          "position": [
+            13,
+            0,
+            -0.0008445487982058353
+          ],
+          "final_z": 0.009851076914723512,
+          "height_error": -0.004304374287070652,
+          "contacts": 1
+        },
+        {
+          "position": [
+            1.03237595,
+            0.9280776997749842,
+            1.76
+          ],
+          "final_z": 1.7748256324557412,
+          "height_error": -0.0001743675442587994,
+          "contacts": 1
+        },
+        {
+          "position": [
+            0.9280776997749842,
+            1.03237595,
+            1.76
+          ],
+          "final_z": 1.7748256324557412,
+          "height_error": -0.0001743675442587994,
+          "contacts": 1
+        },
+        {
+          "position": [
+            1.1366742002250159,
+            1.03237595,
+            1.76
+          ],
+          "final_z": 1.7748256324557412,
+          "height_error": -0.0001743675442587994,
+          "contacts": 1
+        },
+        {
+          "position": [
+            1.03237595,
+            1.1366742002250159,
+            1.76
+          ],
+          "final_z": 1.7748256324557412,
+          "height_error": -0.0001743675442587994,
+          "contacts": 1
+        },
+        {
+          "position": [
+            -1.03237595,
+            -1.1366742002250159,
+            1.76
+          ],
+          "final_z": 1.7748256324557412,
+          "height_error": -0.0001743675442587994,
+          "contacts": 1
+        },
+        {
+          "position": [
+            -1.1366742002250159,
+            -1.03237595,
+            1.76
+          ],
+          "final_z": 1.7748256324557412,
+          "height_error": -0.0001743675442587994,
+          "contacts": 1
+        },
+        {
+          "position": [
+            -0.9280776997749842,
+            -1.03237595,
+            1.76
+          ],
+          "final_z": 1.7748256324557412,
+          "height_error": -0.0001743675442587994,
+          "contacts": 1
+        },
+        {
+          "position": [
+            -1.03237595,
+            -0.9280776997749842,
+            1.76
+          ],
+          "final_z": 1.7748256324557412,
+          "height_error": -0.0001743675442587994,
+          "contacts": 1
+        }
+      ],
+      "side_impacts": [
+        {
+          "origin": [
+            15,
+            0,
+            0.3
+          ],
+          "target": [
+            12.111450148385789,
+            0.0,
+            0.3
+          ],
+          "impact_direction": [
+            -0.962858249057166,
+            0.0009023515778318506,
+            -0.2700058850917855
+          ],
+          "contacts": 7,
+          "past_surface_m": -0.18576849410823734
+        },
+        {
+          "origin": [
+            -15,
+            0,
+            0.3
+          ],
+          "target": [
+            -12.113055195053589,
+            0.0,
+            0.3
+          ],
+          "impact_direction": [
+            0.9628582541929622,
+            -0.0009020111209497497,
+            -0.27000586791478903
+          ],
+          "contacts": 7,
+          "past_surface_m": -0.18576776314983937
+        },
+        {
+          "origin": [
+            0,
+            9,
+            0.3
+          ],
+          "target": [
+            0.0,
+            1.646169457630939,
+            0.3
+          ],
+          "impact_direction": [
+            -0.06496538711482988,
+            -0.2317656743291156,
+            -0.9705999024725845
+          ],
+          "contacts": 4,
+          "past_surface_m": -0.18578488420735867
+        },
+        {
+          "origin": [
+            0,
+            -9,
+            0.3
+          ],
+          "target": [
+            0.0,
+            -1.6461750137130897,
+            0.3
+          ],
+          "impact_direction": [
+            0.06496497484772212,
+            0.2317611031649131,
+            -0.9706010215855007
+          ],
+          "contacts": 4,
+          "past_surface_m": -0.18578756490130144
+        },
+        {
+          "origin": [
+            0,
+            9,
+            0.1
+          ],
+          "target": [
+            0.0,
+            7.501831462806762,
+            0.1
+          ],
+          "impact_direction": [
+            -9.84309546314673e-07,
+            -0.9996572953476758,
+            0.026178079708050986
+          ],
+          "contacts": 4,
+          "past_surface_m": -0.18578285917829662
+        },
+        {
+          "origin": [
+            0,
+            -9,
+            0.1
+          ],
+          "target": [
+            0.0,
+            -7.501831538741555,
+            0.1
+          ],
+          "impact_direction": [
+            -7.65794224144575e-08,
+            0.9996573284876347,
+            0.026176814186594545
+          ],
+          "contacts": 4,
+          "past_surface_m": -0.18578683391594197
+        }
+      ],
+      "side_improved": true,
+      "passed": true
+    },
+    "appearance_validation": {
+      "renderer": "EGL",
+      "visible_pixels_identical": false,
+      "max_channel_difference": 1,
+      "identical_visual_geoms": 133,
+      "geometry_pose_color_identical": true,
+      "render_tolerance_channels": 1,
+      "passed": true
+    },
+    "converter_tests": "6 passed; includes concavity, touching holes, transformed surfaces, shared reflected shells and thin-shell drop/impact",
+    "simulator_suite": "161 passed in 83.46 seconds; no flight benchmark claim"
+  },
+  "collision_model": {
+    "method": "Retained partitioned shells, exact side closures, sampled ripple height fields, and source-face-derived convex patches; static bodies fused at compilation",
+    "collision_geoms": 56898,
+    "mesh_geoms": 53951,
+    "box_geoms": 2945,
+    "hfield_geoms": 2,
+    "visual_only_geoms": 251,
+    "contact_priority": 1,
+    "contact_solref": [
+      0.004,
+      1
+    ],
+    "validation": {
+      "mujoco_version": "3.15.0",
+      "date": "2026-10-23",
+      "standalone_component": true,
+      "timestep_s": 0.002,
+      "surface_face_centroids": {
+        "area_threshold_m2": 1e-05,
+        "tested": 546343,
+        "outward_exposed": 364044,
+        "normal_ray_candidates": 58660,
+        "true_missing_over_6mm": 0,
+        "classification": "Exact nearest triangle distance for normal-ray outliers; source faces buried inside user-approved closures excluded."
+      },
+      "top_and_side_rays": {
+        "top": {
+          "hit_rays": 10500,
+          "raw_first_hit_over_2cm": 58,
+          "raw_first_hit_max_m": 2.566000010586221,
+          "checked_nearest_surface": 167,
+          "false_void_over_6mm": 0,
+          "false_solid_over_6mm": 0,
+          "max_checked_visual_to_collision_m": 0.005058535044348391,
+          "max_checked_collision_to_visual_m": 0.002743706738599087
+        },
+        "sides": {
+          "hit_rays": 4510,
+          "raw_first_hit_over_2cm": 420,
+          "raw_first_hit_max_m": 24.29999940974032,
+          "checked_nearest_surface": 620,
+          "false_void_over_6mm": 0,
+          "false_solid_over_6mm": 0,
+          "max_checked_visual_to_collision_m": 0.005670612612348562,
+          "max_checked_collision_to_visual_m": 0.002942549586815643
+        }
+      },
+      "repair_hull_samples": {
+        "patches": 18303,
+        "hull_surface_samples": 1251628,
+        "max_distance_m": 0.003786838765571236,
+        "over_6mm": []
+      },
+      "tunnels": {
+        "ray_count": 224,
+        "cutoff_m": 3,
+        "max_change_m": 0
+      },
+      "contact_and_performance": {
+        "version": "3.15.0",
+        "clean_component_probe_compile_s": 6.5881431200105,
+        "new_patch_contacts_tested": 18303,
+        "contact_failures": [],
+        "before": {
+          "median_step_ms": 0.9774885038495995,
+          "p95_step_ms": 1.0122305029653944,
+          "rtf": 2.0488287759440356,
+          "median_contacts": 10.0,
+          "p95_contacts": 11.0,
+          "max_contacts": 12
+        },
+        "after": {
+          "median_step_ms": 0.690531000145711,
+          "p95_step_ms": 0.7162350528233219,
+          "rtf": 2.8922750465031943,
+          "median_contacts": 10.0,
+          "p95_contacts": 10.0,
+          "max_contacts": 12
+        }
+      },
+      "static_fusion": {
+        "geoms": 57149,
+        "sites": 10,
+        "bodies_before": 6,
+        "bodies_after": 1,
+        "max_transform_error_m": 0
+      },
+      "ripple_validation": {
+        "samples": 2000,
+        "p95_m": 0.0032976129039316237,
+        "max_m": 0.0034383213887634323,
+        "over_6mm": 0,
+        "over_2cm": 0
+      }
+    },
+    "limits": "6 mm is a sampled geometric acceptance tolerance, not an everywhere or robot-motion guarantee. Faces <= 1e-5 m^2 are not exhaustively tested. Finite shell silhouettes can alter distant first-ray hits; record both raw ray discrepancy and nearest-surface distance. Legacy docks remain approximations. No controller, wheel traversal or high-speed impact certification."
+  },
+  "terrain_repair": {
+    "date": "2026-10-23",
+    "rules_reference": {
+      "filename": "UTF-8__RoboMaster 2027 机甲大师超级对抗赛比赛规则手册V1.0.0（20261015）.pdf",
+      "sections": [
+        "4.1 field slope and recovery slots",
+        "4.3.1 trapezoidal highland",
+        "4.4.1 ripple road",
+        "4.4.2 traversable tunnel"
+      ]
+    },
+    "authorization": "User requested all black side openings closed; explicitly preserve traversable robot tunnels. This is a simulation alteration to official field geometry.",
+    "source_meshes": "The visual_update manifest records the 131 source meshes. Source license and attribution are retained.",
+    "closure_geometry": {
+      "convex_grille_covers": 14,
+      "radial_expansion_m": 0.001,
+      "side_plates": 4,
+      "plate_thickness_m": 0.005,
+      "plate_outline_factor": 1.003,
+      "wall_skirts": 100,
+      "skirt_thickness_m": 0.005,
+      "source_gap_height_range_m": [
+        0.012,
+        0.075
+      ],
+      "local_ground_equation": "z = -0.001 - abs(y) * tan(1.5 degrees)",
+      "visual_collision_pairing": "Same mesh asset and same transform, separate geom roles; no colliding visual geom.",
+      "locations": [
+        {
+          "name": "rmuc2027_side_closure_00",
+          "center_m": [
+            3.81183981012415,
+            -2.29603162518254,
+            0.068211169982398
+          ],
+          "source": "visual_001.msh"
+        },
+        {
+          "name": "rmuc2027_side_closure_01",
+          "center_m": [
+            -3.81183981012415,
+            2.29603162518254,
+            0.068211169982398
+          ],
+          "source": "visual_001.msh"
+        },
+        {
+          "name": "rmuc2027_side_closure_02",
+          "center_m": [
+            3.7521635736737933,
+            4.496749210357666,
+            0.0012063455368791307
+          ],
+          "source": "visual_001.msh"
+        },
+        {
+          "name": "rmuc2027_side_closure_03",
+          "center_m": [
+            -3.7521635736737933,
+            -4.496749210357666,
+            0.0012063455368791307
+          ],
+          "source": "visual_001.msh"
+        },
+        {
+          "name": "rmuc2027_side_closure_04",
+          "center_m": [
+            13.727535355854505,
+            -2.5290252434209064,
+            0.11013773639727696
+          ],
+          "source": "visual_001.msh"
+        },
+        {
+          "name": "rmuc2027_side_closure_05",
+          "center_m": [
+            11.27476180006818,
+            -2.7821686954033082,
+            0.10350251638489526
+          ],
+          "source": "visual_001.msh"
+        },
+        {
+          "name": "rmuc2027_side_closure_06",
+          "center_m": [
+            -13.727535355854505,
+            2.5290252457698577,
+            0.11013773604860447
+          ],
+          "source": "visual_001.msh"
+        },
+        {
+          "name": "rmuc2027_side_closure_07",
+          "center_m": [
+            -11.27476180006818,
+            2.7821686954033082,
+            0.10350251638489526
+          ],
+          "source": "visual_001.msh"
+        },
+        {
+          "name": "rmuc2027_side_closure_08",
+          "center_m": [
+            7.696561350611043,
+            3.4346917521190172,
+            0.08489299398557894
+          ],
+          "source": "visual_001.msh"
+        },
+        {
+          "name": "rmuc2027_side_closure_09",
+          "center_m": [
+            7.2623556155784454,
+            3.509977839974796,
+            0.10002094713204047
+          ],
+          "source": "visual_001.msh"
+        },
+        {
+          "name": "rmuc2027_side_closure_10",
+          "center_m": [
+            -7.696561350611043,
+            -3.4346917521190172,
+            0.08489299398557894
+          ],
+          "source": "visual_001.msh"
+        },
+        {
+          "name": "rmuc2027_side_closure_11",
+          "center_m": [
+            -7.2623556155784454,
+            -3.509977839974796,
+            0.10002094713204047
+          ],
+          "source": "visual_001.msh"
+        },
+        {
+          "name": "rmuc2027_side_closure_12",
+          "center_m": [
+            13.890611495649765,
+            3.4042234239698965,
+            0.09101109477378946
+          ],
+          "source": "visual_001.msh"
+        },
+        {
+          "name": "rmuc2027_side_closure_13",
+          "center_m": [
+            -13.893145044310755,
+            -3.4078748707009963,
+            0.09145699069686547
+          ],
+          "source": "visual_001.msh"
+        },
+        {
+          "name": "rmuc2027_side_closure_14",
+          "center_m": [
+            11.1484956741333,
+            -2.784124195575714,
+            0.10615683626383543
+          ],
+          "source": "visual_004.msh side aperture"
+        },
+        {
+          "name": "rmuc2027_side_closure_15",
+          "center_m": [
+            -11.1484956741333,
+            2.784124195575714,
+            0.10615683626383543
+          ],
+          "source": "visual_004.msh side aperture"
+        },
+        {
+          "name": "rmuc2027_side_closure_16",
+          "center_m": [
+            7.824100971221924,
+            3.4371291995048523,
+            0.0890573039650917
+          ],
+          "source": "visual_004.msh side aperture"
+        },
+        {
+          "name": "rmuc2027_side_closure_17",
+          "center_m": [
+            -7.824100971221924,
+            -3.4371291995048523,
+            0.0890573039650917
+          ],
+          "source": "visual_004.msh side aperture"
+        }
+      ]
+    },
+    "ripple_regions": [
+      {
+        "name": "rmuc2027_ripple_positive",
+        "bounds": [
+          6.3,
+          8.75,
+          5.56,
+          7.49
+        ],
+        "height_range": [
+          0.0029359959411687786,
+          0.12341534529086817
+        ],
+        "rows": 40,
+        "cols": 491
+      },
+      {
+        "name": "rmuc2027_ripple_negative",
+        "bounds": [
+          -8.75,
+          -6.3,
+          -7.49,
+          -5.56
+        ],
+        "height_range": [
+          0.002935998068127166,
+          0.12341536493827965
+        ],
+        "rows": 40,
+        "cols": 491
+      }
+    ],
+    "removed_collision_geoms": 2912,
+    "removed_unused_collision_mesh_assets": 1441,
+    "render_check": "EGL: visual, collision-only and overlay inspected; highland, platform, central and reverse views checked. Preview artifacts remain outside runtime asset repository."
+  },
+  "side_closure_collision_baseline": {
+    "method": "Retained partitioned surface shells, exact convex side closures, and sampled ripple height fields",
+    "collision_geoms": 38595,
+    "mesh_geoms": 35648,
+    "box_geoms": 2945,
+    "hfield_geoms": 2,
+    "contact_priority": 1,
+    "contact_solref": [
+      0.004,
+      1
+    ],
+    "validation": {
+      "mujoco_version": "3.15.0",
+      "standalone_compile_s": 3.490863266008091,
+      "ngeom_before": 41520,
+      "ngeom_after": 38846,
+      "ripple_before": {
+        "samples": 2000,
+        "p95_m": 0.0033607437907617545,
+        "max_m": 0.2684272529910732,
+        "over_6mm": 79,
+        "over_2cm": 79
+      },
+      "ripple_after": {
+        "samples": 2000,
+        "p95_m": 0.0032976129039316237,
+        "max_m": 0.0034383213887634323,
+        "over_6mm": 0,
+        "over_2cm": 0
+      },
+      "global_top_before": {
+        "samples": 10500,
+        "p95_m": 0.002686962521481928,
+        "max_m": 2.566000010586221,
+        "over_6mm": 181,
+        "over_2cm": 73
+      },
+      "global_top_after": {
+        "samples": 10500,
+        "p95_m": 0.0026869578955205143,
+        "max_m": 2.566000010586221,
+        "over_6mm": 175,
+        "over_2cm": 67
+      },
+      "exact_visual_collision_pairs": 118,
+      "tunnel_rays": 54,
+      "tunnel_visual_max_change_m": 0.0,
+      "tunnel_collision_max_change_m": 0.0,
+      "dynamics_before": {
+        "step_median_ms": 1.0444684958201833,
+        "step_p95_ms": 1.0790652508148924,
+        "rtf": 1.9153756001489208,
+        "contacts_median": 15.0,
+        "contacts_p95": 16.0,
+        "contacts_max": 17
+      },
+      "dynamics_after": {
+        "step_median_ms": 0.9997715023928322,
+        "step_p95_ms": 1.058366293727886,
+        "rtf": 1.989664599506224,
+        "contacts_median": 10.0,
+        "contacts_p95": 12.0,
+        "contacts_max": 15
+      },
+      "collision_types_after": {
+        "mjtGeom.mjGEOM_HFIELD": 2,
+        "mjtGeom.mjGEOM_BOX": 2945,
+        "mjtGeom.mjGEOM_MESH": 35648
+      },
+      "moving_support_probes": {
+        "before": [
+          {
+            "start": [
+              6.5,
+              6.2,
+              0.2
+            ],
+            "min_clearance_m": -0.26737026809093156,
+            "sunk_samples": 649
+          },
+          {
+            "start": [
+              6.5,
+              6.6,
+              0.2
+            ],
+            "min_clearance_m": -0.2500134272625933,
+            "sunk_samples": 649
+          },
+          {
+            "start": [
+              -6.5,
+              -6.2,
+              0.2
+            ],
+            "min_clearance_m": 0.0020585534638290284,
+            "sunk_samples": 0
+          },
+          {
+            "start": [
+              -6.5,
+              -6.6,
+              0.2
+            ],
+            "min_clearance_m": -0.2704962349215276,
+            "sunk_samples": 649
+          }
+        ],
+        "after": [
+          {
+            "start": [
+              6.5,
+              6.2,
+              0.2
+            ],
+            "min_clearance_m": 0.002017722985486893,
+            "sunk_samples": 0
+          },
+          {
+            "start": [
+              6.5,
+              6.6,
+              0.2
+            ],
+            "min_clearance_m": 0.0021448438725792177,
+            "sunk_samples": 0
+          },
+          {
+            "start": [
+              -6.5,
+              -6.2,
+              0.2
+            ],
+            "min_clearance_m": 0.0015099354534197779,
+            "sunk_samples": 0
+          },
+          {
+            "start": [
+              -6.5,
+              -6.6,
+              0.2
+            ],
+            "min_clearance_m": 0.0021094131496464594,
+            "sunk_samples": 0
+          }
+        ],
+        "additional_tunnel_rays": 224,
+        "additional_tunnel_max_change_m": 0,
+        "additional_tunnel_ray_cutoff_m": 3,
+        "distal_ray_note": "Unbounded rays also reach the modified ripple road; those remote hits are excluded from the 3 m tunnel segment."
+      },
+      "individual_seal_contacts": {
+        "tested": 118,
+        "passed": 118,
+        "sphere_radius_m": 0.015,
+        "penetration_m": 0.001
+      }
+    },
+    "limits": "Sampled terrain validation only. Global top grid retains 67/10500 first-hit differences >20 mm and a 2.566 m maximum around silhouettes/central mechanisms. No full-field exactness, robot/controller/flight or high-speed impact claim. Historical generator alone does not regenerate the user-requested repair."
+  },
+  "surface_alignment_repair": {
+    "date": "2026-10-23",
+    "source": "Unmodified visual_update.mesh_files; source-face indices in surface_repair_sources.json",
+    "patch_count": 18303,
+    "source_triangles": 51109,
+    "source_mesh_count": 69,
+    "source_area_m2": 3.370182915745446,
+    "inward_extrusion_m": 0.002,
+    "merging": {
+      "edge_connected": true,
+      "maximum_seed_normal_angle_degrees": 30,
+      "maximum_seed_plane_displacement_m": 0.0015,
+      "convex_projected_footprint_area_relative_tolerance": 0.0001,
+      "convex_projected_footprint_area_absolute_tolerance_m2": 1e-09,
+      "note": "Merge only convex projected footprints; no broad bounding-box filling. Hull samples separately verified against referenced source triangles."
+    },
+    "roles": "All added patches collision-only, group 3, contype=conaffinity=1; original visual geometry unchanged. Previously approved 118 side closures retained.",
+    "static_fusion": "compiler fusestatic=true eliminates static body bookkeeping; all geom and site names/world transforms preserved. Static body IDs/names are not retained in the compiled model.",
+    "benchmark_baseline": "Previous approved closure/ripple version: no surface repair includes, fusestatic=false; same probes, timestep, solver and MuJoCo version. Additional fused-baseline timing available below.",
+    "fused_baseline_comparison": {
+      "before": {
+        "median_step_ms": 0.46086400107014924,
+        "p95_step_ms": 0.4824425508559216,
+        "rtf": 4.3014806253848965,
+        "median_contacts": 10.0,
+        "p95_contacts": 11.0,
+        "max_contacts": 12
+      },
+      "after": {
+        "median_step_ms": 0.6370960036292672,
+        "p95_step_ms": 0.6658066988165955,
+        "rtf": 3.131988922316578,
+        "median_contacts": 10.0,
+        "p95_contacts": 10.0,
+        "max_contacts": 12
+      }
+    }
+  },
+  "runtime_optimization": {
+    "description": "Direct-load MJCF: combine include files, inline small visual meshes without changing source vertices or face indices, and simplify only visual meshes not used by surface-repair face references. The visual_update manifest describes historical source files; runtime storage and simplification are recorded here.",
+    "model": "model.xml",
+    "includes": [
+      "arena_assets.xml",
+      "arena_geoms.xml"
+    ],
+    "inlined_visual_meshes": [
+      {
+        "name": "visual_000",
+        "file": "assets/visual_000.msh",
+        "size_bytes": 3256,
+        "vertex_count": 132,
+        "face_count": 138
+      },
+      {
+        "name": "visual_003",
+        "file": "assets/visual_003.msh",
+        "size_bytes": 3256,
+        "vertex_count": 132,
+        "face_count": 138
+      },
+      {
+        "name": "visual_005",
+        "file": "assets/visual_005.msh",
+        "size_bytes": 42664,
+        "vertex_count": 1702,
+        "face_count": 1852
+      },
+      {
+        "name": "visual_006",
+        "file": "assets/visual_006.msh",
+        "size_bytes": 49648,
+        "vertex_count": 1588,
+        "face_count": 2548
+      },
+      {
+        "name": "visual_007",
+        "file": "assets/visual_007.msh",
+        "size_bytes": 49648,
+        "vertex_count": 1588,
+        "face_count": 2548
+      },
+      {
+        "name": "visual_011",
+        "file": "assets/visual_011.msh",
+        "size_bytes": 5152,
+        "vertex_count": 212,
+        "face_count": 216
+      },
+      {
+        "name": "visual_012",
+        "file": "assets/visual_012.msh",
+        "size_bytes": 1504,
+        "vertex_count": 64,
+        "face_count": 60
+      },
+      {
+        "name": "visual_014",
+        "file": "assets/visual_014.msh",
+        "size_bytes": 13648,
+        "vertex_count": 384,
+        "face_count": 752
+      },
+      {
+        "name": "visual_020",
+        "file": "assets/visual_020.msh",
+        "size_bytes": 19840,
+        "vertex_count": 912,
+        "face_count": 740
+      },
+      {
+        "name": "visual_028",
+        "file": "assets/visual_028.msh",
+        "size_bytes": 44224,
+        "vertex_count": 1616,
+        "face_count": 2068
+      },
+      {
+        "name": "visual_031",
+        "file": "assets/visual_031.msh",
+        "size_bytes": 26476,
+        "vertex_count": 755,
+        "face_count": 1450
+      },
+      {
+        "name": "visual_032",
+        "file": "assets/visual_032.msh",
+        "size_bytes": 25576,
+        "vertex_count": 860,
+        "face_count": 1270
+      },
+      {
+        "name": "visual_036",
+        "file": "assets/visual_036.msh",
+        "size_bytes": 8776,
+        "vertex_count": 274,
+        "face_count": 456
+      },
+      {
+        "name": "visual_039",
+        "file": "assets/visual_039.msh",
+        "size_bytes": 4636,
+        "vertex_count": 143,
+        "face_count": 242
+      },
+      {
+        "name": "visual_040",
+        "file": "assets/visual_040.msh",
+        "size_bytes": 10240,
+        "vertex_count": 438,
+        "face_count": 414
+      },
+      {
+        "name": "visual_041",
+        "file": "assets/visual_041.msh",
+        "size_bytes": 664,
+        "vertex_count": 24,
+        "face_count": 30
+      },
+      {
+        "name": "visual_044",
+        "file": "assets/visual_044.msh",
+        "size_bytes": 44224,
+        "vertex_count": 1616,
+        "face_count": 2068
+      },
+      {
+        "name": "visual_047",
+        "file": "assets/visual_047.msh",
+        "size_bytes": 26476,
+        "vertex_count": 755,
+        "face_count": 1450
+      },
+      {
+        "name": "visual_048",
+        "file": "assets/visual_048.msh",
+        "size_bytes": 25576,
+        "vertex_count": 860,
+        "face_count": 1270
+      },
+      {
+        "name": "visual_052",
+        "file": "assets/visual_052.msh",
+        "size_bytes": 8776,
+        "vertex_count": 274,
+        "face_count": 456
+      },
+      {
+        "name": "visual_055",
+        "file": "assets/visual_055.msh",
+        "size_bytes": 4636,
+        "vertex_count": 143,
+        "face_count": 242
+      },
+      {
+        "name": "visual_056",
+        "file": "assets/visual_056.msh",
+        "size_bytes": 10240,
+        "vertex_count": 438,
+        "face_count": 414
+      },
+      {
+        "name": "visual_057",
+        "file": "assets/visual_057.msh",
+        "size_bytes": 664,
+        "vertex_count": 24,
+        "face_count": 30
+      },
+      {
+        "name": "visual_059",
+        "file": "assets/visual_059.msh",
+        "size_bytes": 12616,
+        "vertex_count": 438,
+        "face_count": 612
+      },
+      {
+        "name": "visual_060",
+        "file": "assets/visual_060.msh",
+        "size_bytes": 2632,
+        "vertex_count": 106,
+        "face_count": 112
+      },
+      {
+        "name": "visual_061",
+        "file": "assets/visual_061.msh",
+        "size_bytes": 736,
+        "vertex_count": 32,
+        "face_count": 28
+      },
+      {
+        "name": "visual_062",
+        "file": "assets/visual_062.msh",
+        "size_bytes": 2944,
+        "vertex_count": 124,
+        "face_count": 120
+      },
+      {
+        "name": "visual_063",
+        "file": "assets/visual_063.msh",
+        "size_bytes": 448,
+        "vertex_count": 24,
+        "face_count": 12
+      },
+      {
+        "name": "visual_064",
+        "file": "assets/visual_064.msh",
+        "size_bytes": 1984,
+        "vertex_count": 64,
+        "face_count": 100
+      },
+      {
+        "name": "visual_065",
+        "file": "assets/visual_065.msh",
+        "size_bytes": 4540,
+        "vertex_count": 185,
+        "face_count": 192
+      },
+      {
+        "name": "visual_067",
+        "file": "assets/visual_067.msh",
+        "size_bytes": 3640,
+        "vertex_count": 108,
+        "face_count": 194
+      },
+      {
+        "name": "visual_068",
+        "file": "assets/visual_068.msh",
+        "size_bytes": 160,
+        "vertex_count": 8,
+        "face_count": 4
+      },
+      {
+        "name": "visual_073",
+        "file": "assets/visual_073.msh",
+        "size_bytes": 12172,
+        "vertex_count": 423,
+        "face_count": 590
+      },
+      {
+        "name": "visual_074",
+        "file": "assets/visual_074.msh",
+        "size_bytes": 2944,
+        "vertex_count": 124,
+        "face_count": 120
+      },
+      {
+        "name": "visual_075",
+        "file": "assets/visual_075.msh",
+        "size_bytes": 2632,
+        "vertex_count": 106,
+        "face_count": 112
+      },
+      {
+        "name": "visual_076",
+        "file": "assets/visual_076.msh",
+        "size_bytes": 544,
+        "vertex_count": 24,
+        "face_count": 20
+      },
+      {
+        "name": "visual_077",
+        "file": "assets/visual_077.msh",
+        "size_bytes": 4540,
+        "vertex_count": 185,
+        "face_count": 192
+      },
+      {
+        "name": "visual_079",
+        "file": "assets/visual_079.msh",
+        "size_bytes": 3640,
+        "vertex_count": 108,
+        "face_count": 194
+      },
+      {
+        "name": "visual_080",
+        "file": "assets/visual_080.msh",
+        "size_bytes": 160,
+        "vertex_count": 8,
+        "face_count": 4
+      },
+      {
+        "name": "visual_087",
+        "file": "assets/visual_087.msh",
+        "size_bytes": 42496,
+        "vertex_count": 1349,
+        "face_count": 2191
+      },
+      {
+        "name": "visual_088",
+        "file": "assets/visual_088.msh",
+        "size_bytes": 352,
+        "vertex_count": 16,
+        "face_count": 12
+      },
+      {
+        "name": "visual_089",
+        "file": "assets/visual_089.msh",
+        "size_bytes": 7216,
+        "vertex_count": 200,
+        "face_count": 400
+      },
+      {
+        "name": "visual_091",
+        "file": "assets/visual_091.msh",
+        "size_bytes": 44944,
+        "vertex_count": 1728,
+        "face_count": 2016
+      },
+      {
+        "name": "visual_095",
+        "file": "assets/visual_095.msh",
+        "size_bytes": 42496,
+        "vertex_count": 1349,
+        "face_count": 2191
+      },
+      {
+        "name": "visual_096",
+        "file": "assets/visual_096.msh",
+        "size_bytes": 352,
+        "vertex_count": 16,
+        "face_count": 12
+      },
+      {
+        "name": "visual_097",
+        "file": "assets/visual_097.msh",
+        "size_bytes": 7216,
+        "vertex_count": 200,
+        "face_count": 400
+      },
+      {
+        "name": "visual_099",
+        "file": "assets/visual_099.msh",
+        "size_bytes": 44944,
+        "vertex_count": 1728,
+        "face_count": 2016
+      },
+      {
+        "name": "visual_101",
+        "file": "assets/visual_101.msh",
+        "size_bytes": 3556,
+        "vertex_count": 117,
+        "face_count": 178
+      },
+      {
+        "name": "visual_102",
+        "file": "assets/visual_102.msh",
+        "size_bytes": 520,
+        "vertex_count": 24,
+        "face_count": 18
+      },
+      {
+        "name": "visual_103",
+        "file": "assets/visual_103.msh",
+        "size_bytes": 616,
+        "vertex_count": 28,
+        "face_count": 22
+      },
+      {
+        "name": "visual_104",
+        "file": "assets/visual_104.msh",
+        "size_bytes": 3556,
+        "vertex_count": 117,
+        "face_count": 178
+      },
+      {
+        "name": "visual_105",
+        "file": "assets/visual_105.msh",
+        "size_bytes": 520,
+        "vertex_count": 24,
+        "face_count": 18
+      },
+      {
+        "name": "visual_106",
+        "file": "assets/visual_106.msh",
+        "size_bytes": 616,
+        "vertex_count": 28,
+        "face_count": 22
+      },
+      {
+        "name": "visual_107",
+        "file": "assets/visual_107.msh",
+        "size_bytes": 1096,
+        "vertex_count": 42,
+        "face_count": 48
+      },
+      {
+        "name": "visual_108",
+        "file": "assets/visual_108.msh",
+        "size_bytes": 18568,
+        "vertex_count": 741,
+        "face_count": 805
+      },
+      {
+        "name": "visual_110",
+        "file": "assets/visual_110.msh",
+        "size_bytes": 14920,
+        "vertex_count": 630,
+        "face_count": 612
+      },
+      {
+        "name": "visual_111",
+        "file": "assets/visual_111.msh",
+        "size_bytes": 1096,
+        "vertex_count": 42,
+        "face_count": 48
+      },
+      {
+        "name": "visual_112",
+        "file": "assets/visual_112.msh",
+        "size_bytes": 18568,
+        "vertex_count": 741,
+        "face_count": 805
+      },
+      {
+        "name": "visual_114",
+        "file": "assets/visual_114.msh",
+        "size_bytes": 14920,
+        "vertex_count": 630,
+        "face_count": 612
+      },
+      {
+        "name": "visual_116",
+        "file": "assets/visual_116.msh",
+        "size_bytes": 4636,
+        "vertex_count": 143,
+        "face_count": 242
+      },
+      {
+        "name": "visual_122",
+        "file": "assets/visual_122.msh",
+        "size_bytes": 8272,
+        "vertex_count": 340,
+        "face_count": 348
+      },
+      {
+        "name": "visual_124",
+        "file": "assets/visual_124.msh",
+        "size_bytes": 4636,
+        "vertex_count": 143,
+        "face_count": 242
+      },
+      {
+        "name": "visual_130",
+        "file": "assets/visual_130.msh",
+        "size_bytes": 8272,
+        "vertex_count": 340,
+        "face_count": 348
+      }
+    ],
+    "simplified_visual_meshes": [
+      {
+        "mesh": "visual_001.msh",
+        "source_bytes": 6522124,
+        "source_vertices": 172615,
+        "source_faces": 370894,
+        "candidate_bytes": 3871276,
+        "candidate_vertices": 98953,
+        "candidate_faces": 223652,
+        "saved_percent": 40.644,
+        "max_vertex_displacement_mm": 0.699687,
+        "collapsed_faces": 147242,
+        "unsupported_collapsed_faces": 0,
+        "flipped_faces": 0,
+        "normal_angle_max_deg": 9.85378,
+        "source_repair_refs": 0,
+        "iterations": 6,
+        "seconds": 2.03
+      },
+      {
+        "mesh": "visual_004.msh",
+        "source_bytes": 455764,
+        "source_vertices": 15932,
+        "source_faces": 22047,
+        "candidate_bytes": 421468,
+        "candidate_vertices": 14927,
+        "candidate_faces": 20194,
+        "saved_percent": 7.525,
+        "max_vertex_displacement_mm": 0.898104,
+        "collapsed_faces": 1853,
+        "unsupported_collapsed_faces": 0,
+        "flipped_faces": 0,
+        "normal_angle_max_deg": 9.99893,
+        "source_repair_refs": 0,
+        "iterations": 3,
+        "seconds": 0.07
+      },
+      {
+        "mesh": "visual_019.msh",
+        "source_bytes": 344296,
+        "source_vertices": 13052,
+        "source_faces": 15638,
+        "candidate_bytes": 183460,
+        "candidate_vertices": 6407,
+        "candidate_faces": 8880,
+        "saved_percent": 46.714,
+        "max_vertex_displacement_mm": 0.721624,
+        "collapsed_faces": 6758,
+        "unsupported_collapsed_faces": 0,
+        "flipped_faces": 0,
+        "normal_angle_max_deg": 9.9445,
+        "source_repair_refs": 0,
+        "iterations": 3,
+        "seconds": 0.03
+      },
+      {
+        "mesh": "visual_022.msh",
+        "source_bytes": 101440,
+        "source_vertices": 3830,
+        "source_faces": 4622,
+        "candidate_bytes": 55756,
+        "candidate_vertices": 1951,
+        "candidate_faces": 2694,
+        "saved_percent": 45.035,
+        "max_vertex_displacement_mm": 0.632232,
+        "collapsed_faces": 1928,
+        "unsupported_collapsed_faces": 0,
+        "flipped_faces": 0,
+        "normal_angle_max_deg": 9.2196,
+        "source_repair_refs": 0,
+        "iterations": 4,
+        "seconds": 0.01
+      },
+      {
+        "mesh": "visual_024.msh",
+        "source_bytes": 79744,
+        "source_vertices": 2936,
+        "source_faces": 3708,
+        "candidate_bytes": 44140,
+        "candidate_vertices": 1533,
+        "candidate_faces": 2144,
+        "saved_percent": 44.648,
+        "max_vertex_displacement_mm": 0.718557,
+        "collapsed_faces": 1564,
+        "unsupported_collapsed_faces": 0,
+        "flipped_faces": 0,
+        "normal_angle_max_deg": 8.16882,
+        "source_repair_refs": 0,
+        "iterations": 3,
+        "seconds": 0.01
+      },
+      {
+        "mesh": "visual_042.msh",
+        "source_bytes": 50824,
+        "source_vertices": 1410,
+        "source_faces": 2824,
+        "candidate_bytes": 43840,
+        "candidate_vertices": 1220,
+        "candidate_faces": 2432,
+        "saved_percent": 13.742,
+        "max_vertex_displacement_mm": 0.565046,
+        "collapsed_faces": 392,
+        "unsupported_collapsed_faces": 0,
+        "flipped_faces": 0,
+        "normal_angle_max_deg": 9.28824,
+        "source_repair_refs": 0,
+        "iterations": 4,
+        "seconds": 0.01
+      },
+      {
+        "mesh": "visual_058.msh",
+        "source_bytes": 50824,
+        "source_vertices": 1410,
+        "source_faces": 2824,
+        "candidate_bytes": 43768,
+        "candidate_vertices": 1218,
+        "candidate_faces": 2428,
+        "saved_percent": 13.883,
+        "max_vertex_displacement_mm": 0.498671,
+        "collapsed_faces": 396,
+        "unsupported_collapsed_faces": 0,
+        "flipped_faces": 0,
+        "normal_angle_max_deg": 9.60995,
+        "source_repair_refs": 0,
+        "iterations": 3,
+        "seconds": 0.01
+      },
+      {
+        "mesh": "visual_070.msh",
+        "source_bytes": 113320,
+        "source_vertices": 3622,
+        "source_faces": 5820,
+        "candidate_bytes": 86176,
+        "candidate_vertices": 2670,
+        "candidate_faces": 4510,
+        "saved_percent": 23.953,
+        "max_vertex_displacement_mm": 0.663034,
+        "collapsed_faces": 1310,
+        "unsupported_collapsed_faces": 0,
+        "flipped_faces": 0,
+        "normal_angle_max_deg": 9.83465,
+        "source_repair_refs": 0,
+        "iterations": 6,
+        "seconds": 0.02
+      },
+      {
+        "mesh": "visual_071.msh",
+        "source_bytes": 53044,
+        "source_vertices": 1934,
+        "source_faces": 2485,
+        "candidate_bytes": 43120,
+        "candidate_vertices": 1568,
+        "candidate_faces": 2024,
+        "saved_percent": 18.709,
+        "max_vertex_displacement_mm": 0.598885,
+        "collapsed_faces": 461,
+        "unsupported_collapsed_faces": 0,
+        "flipped_faces": 0,
+        "normal_angle_max_deg": 9.95322,
+        "source_repair_refs": 0,
+        "iterations": 5,
+        "seconds": 0.01
+      },
+      {
+        "mesh": "visual_082.msh",
+        "source_bytes": 113284,
+        "source_vertices": 3621,
+        "source_faces": 5818,
+        "candidate_bytes": 90916,
+        "candidate_vertices": 2799,
+        "candidate_faces": 4776,
+        "saved_percent": 19.745,
+        "max_vertex_displacement_mm": 0.612778,
+        "collapsed_faces": 1042,
+        "unsupported_collapsed_faces": 0,
+        "flipped_faces": 0,
+        "normal_angle_max_deg": 9.96112,
+        "source_repair_refs": 0,
+        "iterations": 6,
+        "seconds": 0.02
+      },
+      {
+        "mesh": "visual_083.msh",
+        "source_bytes": 52720,
+        "source_vertices": 1925,
+        "source_faces": 2467,
+        "candidate_bytes": 44524,
+        "candidate_vertices": 1620,
+        "candidate_faces": 2089,
+        "saved_percent": 15.546,
+        "max_vertex_displacement_mm": 0.562726,
+        "collapsed_faces": 378,
+        "unsupported_collapsed_faces": 0,
+        "flipped_faces": 0,
+        "normal_angle_max_deg": 9.92956,
+        "source_repair_refs": 0,
+        "iterations": 6,
+        "seconds": 0.01
+      },
+      {
+        "mesh": "visual_117.msh",
+        "source_bytes": 60712,
+        "source_vertices": 2052,
+        "source_faces": 3006,
+        "candidate_bytes": 41884,
+        "candidate_vertices": 1425,
+        "candidate_faces": 2064,
+        "saved_percent": 31.012,
+        "max_vertex_displacement_mm": 0.60001,
+        "collapsed_faces": 942,
+        "unsupported_collapsed_faces": 0,
+        "flipped_faces": 0,
+        "normal_angle_max_deg": 9.99796,
+        "source_repair_refs": 0,
+        "iterations": 3,
+        "seconds": 0.01
+      },
+      {
+        "mesh": "visual_120.msh",
+        "source_bytes": 59848,
+        "source_vertices": 1884,
+        "source_faces": 3102,
+        "candidate_bytes": 33928,
+        "candidate_vertices": 1078,
+        "candidate_faces": 1748,
+        "saved_percent": 43.31,
+        "max_vertex_displacement_mm": 0.638517,
+        "collapsed_faces": 1354,
+        "unsupported_collapsed_faces": 0,
+        "flipped_faces": 0,
+        "normal_angle_max_deg": 8.79335,
+        "source_repair_refs": 0,
+        "iterations": 3,
+        "seconds": 0.01
+      },
+      {
+        "mesh": "visual_125.msh",
+        "source_bytes": 60712,
+        "source_vertices": 2052,
+        "source_faces": 3006,
+        "candidate_bytes": 40804,
+        "candidate_vertices": 1388,
+        "candidate_faces": 2011,
+        "saved_percent": 32.791,
+        "max_vertex_displacement_mm": 0.52702,
+        "collapsed_faces": 995,
+        "unsupported_collapsed_faces": 0,
+        "flipped_faces": 0,
+        "normal_angle_max_deg": 9.95404,
+        "source_repair_refs": 0,
+        "iterations": 4,
+        "seconds": 0.01
+      },
+      {
+        "mesh": "visual_126.msh",
+        "source_bytes": 84124,
+        "source_vertices": 2493,
+        "source_faces": 4516,
+        "candidate_bytes": 69352,
+        "candidate_vertices": 2019,
+        "candidate_faces": 3759,
+        "saved_percent": 17.56,
+        "max_vertex_displacement_mm": 0.543194,
+        "collapsed_faces": 757,
+        "unsupported_collapsed_faces": 0,
+        "flipped_faces": 0,
+        "normal_angle_max_deg": 9.7524,
+        "source_repair_refs": 0,
+        "iterations": 4,
+        "seconds": 0.01
+      },
+      {
+        "mesh": "visual_128.msh",
+        "source_bytes": 59848,
+        "source_vertices": 1884,
+        "source_faces": 3102,
+        "candidate_bytes": 34060,
+        "candidate_vertices": 1082,
+        "candidate_faces": 1755,
+        "saved_percent": 43.089,
+        "max_vertex_displacement_mm": 0.638672,
+        "collapsed_faces": 1347,
+        "unsupported_collapsed_faces": 0,
+        "flipped_faces": 0,
+        "normal_angle_max_deg": 8.87026,
+        "source_repair_refs": 0,
+        "iterations": 4,
+        "seconds": 0.01
+      }
+    ],
+    "simplification": "1 mm spatial clustering with rollback for flipped or excessively changed normals, new duplicate faces, or collapsed faces lacking retained edge/point support. Visual topology can change; collision geometry is not simplified.",
+    "validation": {
+      "mujoco_version": "3.11.0",
+      "original_geoms": 57166,
+      "original_meshes": 44262,
+      "original_bodies": 18,
+      "physical_geoms_compared": 56915,
+      "physical_meshes_compared": 44130,
+      "physical_geom_attributes_and_mesh_data_equal": true,
+      "robot_steps": 50,
+      "robot_state_and_contact_data_equal": true,
+      "visual_surface_distance_upper_bound_mm": 0.898104,
+      "visual_noncollapsed_face_max_normal_angle_degrees": 9.99893,
+      "overview_render_resolution": [
+        640,
+        480
+      ],
+      "overview_changed_pixel_fraction": 0.00111,
+      "limitations": "One viewpoint and a 50-step trajectory; visual topology may change. No real-robot validation."
+    }
+  }
+}

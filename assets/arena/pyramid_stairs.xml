@@ -1,0 +1,78 @@
+<mujoco model="pyramid_stairs">
+  <compiler angle="radian"/>
+  <option timestep="0.001"/>
+  <statistic center="0 0 1" extent="8"/>
+
+  <default>
+    <default class="pyramid_visual">
+      <geom contype="0" conaffinity="0" group="2"/>
+    </default>
+    <default class="pyramid_collision">
+      <geom contype="1" conaffinity="2" condim="3" group="3"
+        friction="0.8 0.01 0.001" solref="0.01 1" solimp="0.95 0.99 0.001"
+        rgba="0 0 0 0"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture name="pyramid_grid" type="2d" builtin="checker" width="512" height="512"
+      rgb1="0.22 0.26 0.30" rgb2="0.30 0.34 0.38"/>
+    <material name="pyramid_ground_material" texture="pyramid_grid" texrepeat="30 30"
+      texuniform="true" reflectance="0.1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 -3 10" dir="0 0 -1"/>
+    <camera name="pyramid_overview" pos="12 -14 10" xyaxes="0.759 0.651 0 -0.305 0.356 0.884"/>
+    <geom name="pyramid_ground__visual" class="pyramid_visual" type="plane"
+      size="15 15 0.05" material="pyramid_ground_material"/>
+    <geom name="pyramid_ground__collision" class="pyramid_collision" type="plane"
+      size="15 15 0.05"/>
+
+    <!-- Metres, Z up. Ten disjoint horizontal slabs form literal square steps:
+         rise 0.20, tread 0.50, summit 2.00 x 2.00, footprint 11.00 x 11.00.
+         Slabs touch at their Z boundaries; their solid interiors do not overlap. -->
+    <body name="pyramid_stairs">
+      <geom name="pyramid_step_1__visual" class="pyramid_visual" type="box"
+        pos="0 0 0.10" size="5.50 5.50 0.10" rgba="0.360 0.480 0.600 1"/>
+      <geom name="pyramid_step_1__collision" class="pyramid_collision" type="box"
+        pos="0 0 0.10" size="5.50 5.50 0.10"/>
+      <geom name="pyramid_step_2__visual" class="pyramid_visual" type="box"
+        pos="0 0 0.30" size="5.00 5.00 0.10" rgba="0.385 0.503 0.620 1"/>
+      <geom name="pyramid_step_2__collision" class="pyramid_collision" type="box"
+        pos="0 0 0.30" size="5.00 5.00 0.10"/>
+      <geom name="pyramid_step_3__visual" class="pyramid_visual" type="box"
+        pos="0 0 0.50" size="4.50 4.50 0.10" rgba="0.410 0.526 0.640 1"/>
+      <geom name="pyramid_step_3__collision" class="pyramid_collision" type="box"
+        pos="0 0 0.50" size="4.50 4.50 0.10"/>
+      <geom name="pyramid_step_4__visual" class="pyramid_visual" type="box"
+        pos="0 0 0.70" size="4.00 4.00 0.10" rgba="0.435 0.549 0.660 1"/>
+      <geom name="pyramid_step_4__collision" class="pyramid_collision" type="box"
+        pos="0 0 0.70" size="4.00 4.00 0.10"/>
+      <geom name="pyramid_step_5__visual" class="pyramid_visual" type="box"
+        pos="0 0 0.90" size="3.50 3.50 0.10" rgba="0.460 0.572 0.680 1"/>
+      <geom name="pyramid_step_5__collision" class="pyramid_collision" type="box"
+        pos="0 0 0.90" size="3.50 3.50 0.10"/>
+      <geom name="pyramid_step_6__visual" class="pyramid_visual" type="box"
+        pos="0 0 1.10" size="3.00 3.00 0.10" rgba="0.485 0.595 0.700 1"/>
+      <geom name="pyramid_step_6__collision" class="pyramid_collision" type="box"
+        pos="0 0 1.10" size="3.00 3.00 0.10"/>
+      <geom name="pyramid_step_7__visual" class="pyramid_visual" type="box"
+        pos="0 0 1.30" size="2.50 2.50 0.10" rgba="0.510 0.618 0.720 1"/>
+      <geom name="pyramid_step_7__collision" class="pyramid_collision" type="box"
+        pos="0 0 1.30" size="2.50 2.50 0.10"/>
+      <geom name="pyramid_step_8__visual" class="pyramid_visual" type="box"
+        pos="0 0 1.50" size="2.00 2.00 0.10" rgba="0.535 0.641 0.740 1"/>
+      <geom name="pyramid_step_8__collision" class="pyramid_collision" type="box"
+        pos="0 0 1.50" size="2.00 2.00 0.10"/>
+      <geom name="pyramid_step_9__visual" class="pyramid_visual" type="box"
+        pos="0 0 1.70" size="1.50 1.50 0.10" rgba="0.560 0.664 0.760 1"/>
+      <geom name="pyramid_step_9__collision" class="pyramid_collision" type="box"
+        pos="0 0 1.70" size="1.50 1.50 0.10"/>
+      <geom name="pyramid_step_10__visual" class="pyramid_visual" type="box"
+        pos="0 0 1.90" size="1.00 1.00 0.10" rgba="0.585 0.687 0.780 1"/>
+      <geom name="pyramid_step_10__collision" class="pyramid_collision" type="box"
+        pos="0 0 1.90" size="1.00 1.00 0.10"/>
+    </body>
+  </worldbody>
+</mujoco>

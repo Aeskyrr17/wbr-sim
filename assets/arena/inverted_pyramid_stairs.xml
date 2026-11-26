@@ -1,0 +1,238 @@
+<mujoco model="inverted_pyramid_stairs">
+  <compiler angle="radian"/>
+  <option timestep="0.001"/>
+  <statistic center="0 0 -1" extent="8"/>
+
+  <default>
+    <default class="pit_visual">
+      <geom contype="0" conaffinity="0" group="2"/>
+    </default>
+    <default class="pit_collision">
+      <geom contype="1" conaffinity="2" condim="3" group="3"
+        friction="0.8 0.01 0.001" solref="0.01 1" solimp="0.95 0.99 0.001"
+        rgba="0 0 0 0"/>
+    </default>
+  </default>
+
+  <asset>
+    <texture name="pit_grid" type="2d" builtin="checker" width="512" height="512"
+      rgb1="0.22 0.26 0.30" rgb2="0.30 0.34 0.38"/>
+    <material name="pit_ground_material" texture="pit_grid" texrepeat="30 30" texuniform="true"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 -3 8" dir="0 0 -1"/>
+    <camera name="pit_overview" pos="10 -12 9" xyaxes="0.768 0.640 0 -0.313 0.376 0.872"/>
+    <!-- Metres, Z up. Ten drops of 0.20 m, treads 0.30 m, bottom 2 x 2 m.
+         Opening 7.40 x 7.40 m; surrounding deck 30 x 30 m at Z=0.
+         Each square ring uses four disjoint box columns down to Z=-2.
+         There is no ground plane at Z=0: the pit must remain collision-free. -->
+    <geom name="inverted_pyramid_bottom__visual" class="pit_visual" type="plane"
+      pos="0 0 -2" size="15 15 0.05" rgba="0.61 0.71 0.80 1"/>
+    <geom name="inverted_pyramid_bottom__collision" class="pit_collision" type="plane"
+      pos="0 0 -2" size="15 15 0.05"/>
+
+    <body name="inverted_pyramid_stairs">
+      <geom name="inverted_pyramid_level_0_west__visual" class="pit_visual" type="box"
+        pos="-9.35 0 -1.00" size="5.65 15.00 1.00"
+        material="pit_ground_material"/>
+      <geom name="inverted_pyramid_level_0_west__collision" class="pit_collision" type="box"
+        pos="-9.35 0 -1.00" size="5.65 15.00 1.00"/>
+      <geom name="inverted_pyramid_level_0_east__visual" class="pit_visual" type="box"
+        pos="9.35 0 -1.00" size="5.65 15.00 1.00"
+        material="pit_ground_material"/>
+      <geom name="inverted_pyramid_level_0_east__collision" class="pit_collision" type="box"
+        pos="9.35 0 -1.00" size="5.65 15.00 1.00"/>
+      <geom name="inverted_pyramid_level_0_south__visual" class="pit_visual" type="box"
+        pos="0 -9.35 -1.00" size="3.70 5.65 1.00"
+        material="pit_ground_material"/>
+      <geom name="inverted_pyramid_level_0_south__collision" class="pit_collision" type="box"
+        pos="0 -9.35 -1.00" size="3.70 5.65 1.00"/>
+      <geom name="inverted_pyramid_level_0_north__visual" class="pit_visual" type="box"
+        pos="0 9.35 -1.00" size="3.70 5.65 1.00"
+        material="pit_ground_material"/>
+      <geom name="inverted_pyramid_level_0_north__collision" class="pit_collision" type="box"
+        pos="0 9.35 -1.00" size="3.70 5.65 1.00"/>
+      <geom name="inverted_pyramid_level_1_west__visual" class="pit_visual" type="box"
+        pos="-3.55 0 -1.10" size="0.15 3.70 0.90"
+        rgba="0.385 0.503 0.620 1"/>
+      <geom name="inverted_pyramid_level_1_west__collision" class="pit_collision" type="box"
+        pos="-3.55 0 -1.10" size="0.15 3.70 0.90"/>
+      <geom name="inverted_pyramid_level_1_east__visual" class="pit_visual" type="box"
+        pos="3.55 0 -1.10" size="0.15 3.70 0.90"
+        rgba="0.385 0.503 0.620 1"/>
+      <geom name="inverted_pyramid_level_1_east__collision" class="pit_collision" type="box"
+        pos="3.55 0 -1.10" size="0.15 3.70 0.90"/>
+      <geom name="inverted_pyramid_level_1_south__visual" class="pit_visual" type="box"
+        pos="0 -3.55 -1.10" size="3.40 0.15 0.90"
+        rgba="0.385 0.503 0.620 1"/>
+      <geom name="inverted_pyramid_level_1_south__collision" class="pit_collision" type="box"
+        pos="0 -3.55 -1.10" size="3.40 0.15 0.90"/>
+      <geom name="inverted_pyramid_level_1_north__visual" class="pit_visual" type="box"
+        pos="0 3.55 -1.10" size="3.40 0.15 0.90"
+        rgba="0.385 0.503 0.620 1"/>
+      <geom name="inverted_pyramid_level_1_north__collision" class="pit_collision" type="box"
+        pos="0 3.55 -1.10" size="3.40 0.15 0.90"/>
+      <geom name="inverted_pyramid_level_2_west__visual" class="pit_visual" type="box"
+        pos="-3.25 0 -1.20" size="0.15 3.40 0.80"
+        rgba="0.410 0.526 0.640 1"/>
+      <geom name="inverted_pyramid_level_2_west__collision" class="pit_collision" type="box"
+        pos="-3.25 0 -1.20" size="0.15 3.40 0.80"/>
+      <geom name="inverted_pyramid_level_2_east__visual" class="pit_visual" type="box"
+        pos="3.25 0 -1.20" size="0.15 3.40 0.80"
+        rgba="0.410 0.526 0.640 1"/>
+      <geom name="inverted_pyramid_level_2_east__collision" class="pit_collision" type="box"
+        pos="3.25 0 -1.20" size="0.15 3.40 0.80"/>
+      <geom name="inverted_pyramid_level_2_south__visual" class="pit_visual" type="box"
+        pos="0 -3.25 -1.20" size="3.10 0.15 0.80"
+        rgba="0.410 0.526 0.640 1"/>
+      <geom name="inverted_pyramid_level_2_south__collision" class="pit_collision" type="box"
+        pos="0 -3.25 -1.20" size="3.10 0.15 0.80"/>
+      <geom name="inverted_pyramid_level_2_north__visual" class="pit_visual" type="box"
+        pos="0 3.25 -1.20" size="3.10 0.15 0.80"
+        rgba="0.410 0.526 0.640 1"/>
+      <geom name="inverted_pyramid_level_2_north__collision" class="pit_collision" type="box"
+        pos="0 3.25 -1.20" size="3.10 0.15 0.80"/>
+      <geom name="inverted_pyramid_level_3_west__visual" class="pit_visual" type="box"
+        pos="-2.95 0 -1.30" size="0.15 3.10 0.70"
+        rgba="0.435 0.549 0.660 1"/>
+      <geom name="inverted_pyramid_level_3_west__collision" class="pit_collision" type="box"
+        pos="-2.95 0 -1.30" size="0.15 3.10 0.70"/>
+      <geom name="inverted_pyramid_level_3_east__visual" class="pit_visual" type="box"
+        pos="2.95 0 -1.30" size="0.15 3.10 0.70"
+        rgba="0.435 0.549 0.660 1"/>
+      <geom name="inverted_pyramid_level_3_east__collision" class="pit_collision" type="box"
+        pos="2.95 0 -1.30" size="0.15 3.10 0.70"/>
+      <geom name="inverted_pyramid_level_3_south__visual" class="pit_visual" type="box"
+        pos="0 -2.95 -1.30" size="2.80 0.15 0.70"
+        rgba="0.435 0.549 0.660 1"/>
+      <geom name="inverted_pyramid_level_3_south__collision" class="pit_collision" type="box"
+        pos="0 -2.95 -1.30" size="2.80 0.15 0.70"/>
+      <geom name="inverted_pyramid_level_3_north__visual" class="pit_visual" type="box"
+        pos="0 2.95 -1.30" size="2.80 0.15 0.70"
+        rgba="0.435 0.549 0.660 1"/>
+      <geom name="inverted_pyramid_level_3_north__collision" class="pit_collision" type="box"
+        pos="0 2.95 -1.30" size="2.80 0.15 0.70"/>
+      <geom name="inverted_pyramid_level_4_west__visual" class="pit_visual" type="box"
+        pos="-2.65 0 -1.40" size="0.15 2.80 0.60"
+        rgba="0.460 0.572 0.680 1"/>
+      <geom name="inverted_pyramid_level_4_west__collision" class="pit_collision" type="box"
+        pos="-2.65 0 -1.40" size="0.15 2.80 0.60"/>
+      <geom name="inverted_pyramid_level_4_east__visual" class="pit_visual" type="box"
+        pos="2.65 0 -1.40" size="0.15 2.80 0.60"
+        rgba="0.460 0.572 0.680 1"/>
+      <geom name="inverted_pyramid_level_4_east__collision" class="pit_collision" type="box"
+        pos="2.65 0 -1.40" size="0.15 2.80 0.60"/>
+      <geom name="inverted_pyramid_level_4_south__visual" class="pit_visual" type="box"
+        pos="0 -2.65 -1.40" size="2.50 0.15 0.60"
+        rgba="0.460 0.572 0.680 1"/>
+      <geom name="inverted_pyramid_level_4_south__collision" class="pit_collision" type="box"
+        pos="0 -2.65 -1.40" size="2.50 0.15 0.60"/>
+      <geom name="inverted_pyramid_level_4_north__visual" class="pit_visual" type="box"
+        pos="0 2.65 -1.40" size="2.50 0.15 0.60"
+        rgba="0.460 0.572 0.680 1"/>
+      <geom name="inverted_pyramid_level_4_north__collision" class="pit_collision" type="box"
+        pos="0 2.65 -1.40" size="2.50 0.15 0.60"/>
+      <geom name="inverted_pyramid_level_5_west__visual" class="pit_visual" type="box"
+        pos="-2.35 0 -1.50" size="0.15 2.50 0.50"
+        rgba="0.485 0.595 0.700 1"/>
+      <geom name="inverted_pyramid_level_5_west__collision" class="pit_collision" type="box"
+        pos="-2.35 0 -1.50" size="0.15 2.50 0.50"/>
+      <geom name="inverted_pyramid_level_5_east__visual" class="pit_visual" type="box"
+        pos="2.35 0 -1.50" size="0.15 2.50 0.50"
+        rgba="0.485 0.595 0.700 1"/>
+      <geom name="inverted_pyramid_level_5_east__collision" class="pit_collision" type="box"
+        pos="2.35 0 -1.50" size="0.15 2.50 0.50"/>
+      <geom name="inverted_pyramid_level_5_south__visual" class="pit_visual" type="box"
+        pos="0 -2.35 -1.50" size="2.20 0.15 0.50"
+        rgba="0.485 0.595 0.700 1"/>
+      <geom name="inverted_pyramid_level_5_south__collision" class="pit_collision" type="box"
+        pos="0 -2.35 -1.50" size="2.20 0.15 0.50"/>
+      <geom name="inverted_pyramid_level_5_north__visual" class="pit_visual" type="box"
+        pos="0 2.35 -1.50" size="2.20 0.15 0.50"
+        rgba="0.485 0.595 0.700 1"/>
+      <geom name="inverted_pyramid_level_5_north__collision" class="pit_collision" type="box"
+        pos="0 2.35 -1.50" size="2.20 0.15 0.50"/>
+      <geom name="inverted_pyramid_level_6_west__visual" class="pit_visual" type="box"
+        pos="-2.05 0 -1.60" size="0.15 2.20 0.40"
+        rgba="0.510 0.618 0.720 1"/>
+      <geom name="inverted_pyramid_level_6_west__collision" class="pit_collision" type="box"
+        pos="-2.05 0 -1.60" size="0.15 2.20 0.40"/>
+      <geom name="inverted_pyramid_level_6_east__visual" class="pit_visual" type="box"
+        pos="2.05 0 -1.60" size="0.15 2.20 0.40"
+        rgba="0.510 0.618 0.720 1"/>
+      <geom name="inverted_pyramid_level_6_east__collision" class="pit_collision" type="box"
+        pos="2.05 0 -1.60" size="0.15 2.20 0.40"/>
+      <geom name="inverted_pyramid_level_6_south__visual" class="pit_visual" type="box"
+        pos="0 -2.05 -1.60" size="1.90 0.15 0.40"
+        rgba="0.510 0.618 0.720 1"/>
+      <geom name="inverted_pyramid_level_6_south__collision" class="pit_collision" type="box"
+        pos="0 -2.05 -1.60" size="1.90 0.15 0.40"/>
+      <geom name="inverted_pyramid_level_6_north__visual" class="pit_visual" type="box"
+        pos="0 2.05 -1.60" size="1.90 0.15 0.40"
+        rgba="0.510 0.618 0.720 1"/>
+      <geom name="inverted_pyramid_level_6_north__collision" class="pit_collision" type="box"
+        pos="0 2.05 -1.60" size="1.90 0.15 0.40"/>
+      <geom name="inverted_pyramid_level_7_west__visual" class="pit_visual" type="box"
+        pos="-1.75 0 -1.70" size="0.15 1.90 0.30"
+        rgba="0.535 0.641 0.740 1"/>
+      <geom name="inverted_pyramid_level_7_west__collision" class="pit_collision" type="box"
+        pos="-1.75 0 -1.70" size="0.15 1.90 0.30"/>
+      <geom name="inverted_pyramid_level_7_east__visual" class="pit_visual" type="box"
+        pos="1.75 0 -1.70" size="0.15 1.90 0.30"
+        rgba="0.535 0.641 0.740 1"/>
+      <geom name="inverted_pyramid_level_7_east__collision" class="pit_collision" type="box"
+        pos="1.75 0 -1.70" size="0.15 1.90 0.30"/>
+      <geom name="inverted_pyramid_level_7_south__visual" class="pit_visual" type="box"
+        pos="0 -1.75 -1.70" size="1.60 0.15 0.30"
+        rgba="0.535 0.641 0.740 1"/>
+      <geom name="inverted_pyramid_level_7_south__collision" class="pit_collision" type="box"
+        pos="0 -1.75 -1.70" size="1.60 0.15 0.30"/>
+      <geom name="inverted_pyramid_level_7_north__visual" class="pit_visual" type="box"
+        pos="0 1.75 -1.70" size="1.60 0.15 0.30"
+        rgba="0.535 0.641 0.740 1"/>
+      <geom name="inverted_pyramid_level_7_north__collision" class="pit_collision" type="box"
+        pos="0 1.75 -1.70" size="1.60 0.15 0.30"/>
+      <geom name="inverted_pyramid_level_8_west__visual" class="pit_visual" type="box"
+        pos="-1.45 0 -1.80" size="0.15 1.60 0.20"
+        rgba="0.560 0.664 0.760 1"/>
+      <geom name="inverted_pyramid_level_8_west__collision" class="pit_collision" type="box"
+        pos="-1.45 0 -1.80" size="0.15 1.60 0.20"/>
+      <geom name="inverted_pyramid_level_8_east__visual" class="pit_visual" type="box"
+        pos="1.45 0 -1.80" size="0.15 1.60 0.20"
+        rgba="0.560 0.664 0.760 1"/>
+      <geom name="inverted_pyramid_level_8_east__collision" class="pit_collision" type="box"
+        pos="1.45 0 -1.80" size="0.15 1.60 0.20"/>
+      <geom name="inverted_pyramid_level_8_south__visual" class="pit_visual" type="box"
+        pos="0 -1.45 -1.80" size="1.30 0.15 0.20"
+        rgba="0.560 0.664 0.760 1"/>
+      <geom name="inverted_pyramid_level_8_south__collision" class="pit_collision" type="box"
+        pos="0 -1.45 -1.80" size="1.30 0.15 0.20"/>
+      <geom name="inverted_pyramid_level_8_north__visual" class="pit_visual" type="box"
+        pos="0 1.45 -1.80" size="1.30 0.15 0.20"
+        rgba="0.560 0.664 0.760 1"/>
+      <geom name="inverted_pyramid_level_8_north__collision" class="pit_collision" type="box"
+        pos="0 1.45 -1.80" size="1.30 0.15 0.20"/>
+      <geom name="inverted_pyramid_level_9_west__visual" class="pit_visual" type="box"
+        pos="-1.15 0 -1.90" size="0.15 1.30 0.10"
+        rgba="0.585 0.687 0.780 1"/>
+      <geom name="inverted_pyramid_level_9_west__collision" class="pit_collision" type="box"
+        pos="-1.15 0 -1.90" size="0.15 1.30 0.10"/>
+      <geom name="inverted_pyramid_level_9_east__visual" class="pit_visual" type="box"
+        pos="1.15 0 -1.90" size="0.15 1.30 0.10"
+        rgba="0.585 0.687 0.780 1"/>
+      <geom name="inverted_pyramid_level_9_east__collision" class="pit_collision" type="box"
+        pos="1.15 0 -1.90" size="0.15 1.30 0.10"/>
+      <geom name="inverted_pyramid_level_9_south__visual" class="pit_visual" type="box"
+        pos="0 -1.15 -1.90" size="1.00 0.15 0.10"
+        rgba="0.585 0.687 0.780 1"/>
+      <geom name="inverted_pyramid_level_9_south__collision" class="pit_collision" type="box"
+        pos="0 -1.15 -1.90" size="1.00 0.15 0.10"/>
+      <geom name="inverted_pyramid_level_9_north__visual" class="pit_visual" type="box"
+        pos="0 1.15 -1.90" size="1.00 0.15 0.10"
+        rgba="0.585 0.687 0.780 1"/>
+      <geom name="inverted_pyramid_level_9_north__collision" class="pit_collision" type="box"
+        pos="0 1.15 -1.90" size="1.00 0.15 0.10"/>
+    </body>
+  </worldbody>
+</mujoco>

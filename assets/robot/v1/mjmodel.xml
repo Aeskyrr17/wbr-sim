@@ -1,0 +1,226 @@
+<mujoco model="wbr_v2">
+  <compiler angle="radian"/>
+
+  <size njmax="200" nconmax="200" nkey="3"/>
+
+  <asset>
+    <material name="geom_13_material" specular="0.3" shininess="0.3" rgba="0 0 0 1"/>
+    <material name="geom_0_split_split_material_1" specular="0.3" shininess="0.3" rgba="0.323143 0.318547 0.304987 1"/>
+    <material name="geom_0_split_material_1" specular="0.3" shininess="0.3" rgba="0.323143 0.318547 0.304987 1"/>
+    <material name="geom_11_material" specular="0.3" shininess="0.3" rgba="0 0 0 1"/>
+    <material name="geom_12_material" specular="0.3" shininess="0.3" rgba="0 0 0 1"/>
+    <material name="geom_9_material" specular="0.3" shininess="0.3" rgba="0 0 0 1"/>
+    <material name="geom_8_material" specular="0.3" shininess="0.3" rgba="0.0466651 0.0395462 0.0612461 1"/>
+    <material name="geom_14_material" specular="0.3" shininess="0.3" rgba="0.017642 0.0137021 0.0307134 1"/>
+    <material name="geom_10_material" specular="0.3" shininess="0.3" rgba="0.184475 0.181164 0.198069 1"/>
+    <material name="geom_4_material" specular="0.3" shininess="0.3" rgba="0 0 0 1"/>
+    <material name="geom_5_material" specular="0.3" shininess="0.3" rgba="0 0 0 1"/>
+    <material name="geom_6_material" specular="0.3" shininess="0.3" rgba="0 0 0 1"/>
+    <material name="geom_2_material" specular="0.3" shininess="0.3" rgba="0 0 0 1"/>
+    <material name="geom_1_material" specular="0.3" shininess="0.3" rgba="0.017642 0.0137021 0.0307134 1"/>
+    <material name="geom_7_material" specular="0.3" shininess="0.3" rgba="0.017642 0.0137021 0.0307134 1"/>
+    <material name="geom_3_material" specular="0.3" shininess="0.3" rgba="0.184475 0.181164 0.198069 1"/>
+    <material name="geom_0_material" specular="0.3" shininess="0.3" rgba="0.274677 0.871367 0.371238 1"/>
+    <mesh name="llink1" content_type="model/stl" file="assets/ljoint1_llink1.stl"/>
+    <mesh name="llink1_child1" content_type="model/stl" file="assets/llink1child1joint_llink1_child1.stl"/>
+    <mesh name="lwlink" content_type="model/stl" file="assets/lwheel_lwlink.stl"/>
+    <mesh name="llink4" content_type="model/stl" file="assets/ljoint4_llink4.stl"/>
+    <mesh name="llink4_child1" content_type="model/stl" file="assets/llink4child1joint_llink4_child1.stl"/>
+    <mesh name="llink4_child2" content_type="model/stl" file="assets/llink4child2joint_llink4_child2.stl"/>
+    <mesh name="llink4_child3" content_type="model/stl" file="assets/llink4child3joint_llink4_child3.stl"/>
+    <mesh name="rlink1" content_type="model/stl" file="assets/rjoint1_rlink1.stl"/>
+    <mesh name="rlink1_child1" content_type="model/stl" file="assets/rlink1child1joint_rlink1_child1.stl"/>
+    <mesh name="rwlink" content_type="model/stl" file="assets/rwheel_rwlink.stl"/>
+    <mesh name="rlink4" content_type="model/stl" file="assets/rjoint4_rlink4.stl"/>
+    <mesh name="rlink4_child1" content_type="model/stl" file="assets/rlink4child1joint_rlink4_child1.stl"/>
+    <mesh name="rlink4_child2" content_type="model/stl" file="assets/rlink4child2joint_rlink4_child2.stl"/>
+    <mesh name="rlink4_child3" content_type="model/stl" file="assets/rlink4child3joint_rlink4_child3.stl"/>
+    <mesh name="base_link_rest" content_type="model/obj" file="assets/joint_0_base_link.obj" inertia="convex"/>
+    <mesh name="base_link_selected_selected" content_type="model/obj" file="assets/pitch_hinge_pitch.obj" inertia="convex"/>
+    <mesh name="base_link_selected_rest" content_type="model/obj" file="assets/yaw_hinge_yaw.obj" inertia="convex"/>
+  </asset>
+
+  <worldbody>
+    <body name="base_link">
+      <inertial pos="-0.000686 0.003114 0.102172" quat="0.999906 -0.00546896 -0.0124058 0.00203073" mass="14" diaginertia="0.3060918 0.579271 0.6552812"/>
+      <joint name="joint_0" type="free"/>
+      <geom name="geom_0" pos="0 0 0" quat="1 0 0 0" type="mesh" material="geom_0_material" mesh="base_link_rest"/>
+      <site name="imu"/>
+      <body name="llink1" pos="-7.222e-05 0.1776 0.116">
+        <inertial pos="-0.10059 -0.0070347 -0.0066739" quat="0.524186 0.475349 0.477324 0.520993" mass="0.975045793575711" diaginertia="0.00468198095111415 0.00427933614139296 0.000426091877556911"/>
+        <joint name="ljoint1" range="0.0844347 0.0844347" actuatorfrcrange="-40 40" ref="0.0844347" springref="0.0844347" armature="0.03" damping="0.2" axis="0 -1 0" limited="false"/>
+        <geom name="geom_1" pos="0 0 0" quat="1 0 0 0" type="mesh" material="geom_1_material" mesh="llink1"/>
+        <site name="lspringsite1" size="0.006" pos="-0.0124238 -0.0105 -0.0458465" rgba="0.95 0.55 0.05 1"/>
+        <site name="llink1_site1" pos="-0.0996438 0.008 -0.00843343" rgba="1 1 0 1"/>
+        <body name="llink1_child1" pos="-0.214234 -0.008 -0.0181319">
+          <inertial pos="0.111771 0.0170052 -0.0485234" quat="0.389525 0.590431 0.587292 0.393382" mass="0.713987841735053" diaginertia="0.007049970628272 0.00677218779787201 0.000294478157594379"/>
+          <joint name="llink1child1joint" solreflimit="0.001" solimplimit="0.99 0.99 0.01" range="-1.2 -0.10395" damping="0.05" frictionloss="0.4" axis="0 -1 0" limited="true"/>
+          <geom name="geom_2" pos="0 0 0" quat="1 0 0 0" type="mesh" material="geom_2_material" mesh="llink1_child1"/>
+          <site name="lspringsite2" size="0.006" pos="0.0432162 0.0175 -0.0251467" rgba="0.95 0.55 0.05 1"/>
+          <site name="llink1_site2" pos="-0.0436648 0.0145 0.0411508" rgba="1 1 0 1"/>
+          <body name="lwlink" pos="0.233282 0.05495 -0.100477">
+            <inertial pos="0.000129414 -0.0156078 1.51171e-05" quat="0.707528 -0.0103897 -0.0104002 0.706532" mass="0.740593025136676" diaginertia="0.00115590313197142 0.000643834692368402 0.000641503418023438"/>
+            <joint name="lwheel" actuatorfrcrange="-5.2 5.2" armature="0.031" damping="0.02" frictionloss="0.19" axis="0 -1 0"/>
+            <geom name="geom_3" quat="1 0 0 0" type="mesh" friction="0.8" material="geom_3_material" mesh="lwlink"/>
+          </body>
+        </body>
+      </body>
+      <body name="llink4" pos="-7.222e-05 0.1906 0.116">
+        <inertial pos="0.036098 -0.0065342 0.0086062" quat="0.533937 0.41187 0.463587 0.574771" mass="0.195322582282647" diaginertia="0.000272848050954282 0.000249391729660857 3.55553664950183e-05"/>
+        <joint name="ljoint4" range="0.234041 0.234041" actuatorfrcrange="-40 40" ref="0.234041" springref="0.234041" armature="0.03" damping="0.2" axis="0 -1 0" limited="false"/>
+        <geom name="geom_4" quat="1 0 0 0" type="mesh" material="geom_4_material" mesh="llink4"/>
+        <body name="llink4_child1" pos="0.0972737 0 0.023191">
+          <inertial pos="-0.044207 -0.0155 -0.0391792" quat="0.644838 0.290144 0.290144 0.644838" mass="0.102535475363977" diaginertia="0.00017692491736875 0.00017452707782802 4.10677408008388e-06"/>
+          <joint name="llink4child1joint" range="-3.1416 3.1416" damping="0.02" frictionloss="0.15" axis="0 -1 0"/>
+          <geom name="geom_5" pos="0 0 0" quat="1 0 0 0" type="mesh" material="geom_5_material" mesh="llink4_child1"/>
+          <body name="llink4_child2" pos="-0.088414 -0.0155 -0.0783583">
+            <inertial pos="-0.0710417 0.0105 0.0341136" quat="0.363791 0.606346 0.606346 0.363791" mass="0.173639641384028" diaginertia="0.000623402460753445 0.000599824053518011 2.46204062730015e-05"/>
+            <joint name="llink4child2joint" range="-3.1416 3.1416" damping="0.02" frictionloss="0.15" axis="0 -1 0"/>
+            <geom name="geom_6" pos="0 0 0" quat="1 0 0 0" type="mesh" material="geom_6_material" mesh="llink4_child2"/>
+            <site name="llink4_site1" pos="-0.108503 0.0105 0.0467339" rgba="1 0 0 1"/>
+            <body name="llink4_child3" pos="-0.152168 0.0135 0.0878846">
+              <inertial pos="-0.0572952 -0.0135 -0.00484922" quat="0.520657 0.478452 0.478452 0.520657" mass="0.106439240521908" diaginertia="0.00017622135608436 0.000173507107989769 4.48843443571403e-06"/>
+              <joint name="llink4child3joint" range="-3.1416 3.1416" damping="0.02" frictionloss="0.15" axis="0 -1 0"/>
+              <geom name="geom_7" pos="0 0 0" quat="1 0 0 0" type="mesh" material="geom_7_material" mesh="llink4_child3"/>
+              <site name="llink4_site2" pos="-0.11459 -0.0045 -0.00969844" rgba="1 0 0 1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="rlink1" pos="-7.222e-05 -0.1776 0.116">
+        <inertial pos="-0.10059 0.0070347 -0.0066739" quat="0.520993 0.477324 0.475349 0.524186" mass="0.975045793575711" diaginertia="0.00468198095111415 0.00427933614139296 0.000426091877556911"/>
+        <joint name="rjoint1" range="-0.0844347 -0.0844347" actuatorfrcrange="-40 40" ref="-0.0844347" springref="-0.0844347" armature="0.03" damping="0.2" axis="0 1 0" limited="false"/>
+        <geom name="geom_8" pos="0 0 0" quat="1 0 0 0" type="mesh" material="geom_8_material" mesh="rlink1"/>
+        <site name="rspringsite1" size="0.006" pos="-0.0124238 0.0105 -0.0458465" rgba="0.95 0.55 0.05 1"/>
+        <site name="rlink1_site1" pos="-0.0996438 -0.008 -0.00843343" rgba="1 1 0 1"/>
+        <body name="rlink1_child1" pos="-0.214234 -0.0175 -0.0181319">
+          <inertial pos="0.111771 0.00849484 -0.0485234" quat="0.393382 0.587292 0.590431 0.389525" mass="0.713987841735053" diaginertia="0.007049970628272 0.00677218779787201 0.000294478157594379"/>
+          <joint name="rlink1child1joint" solreflimit="0.001" solimplimit="0.99 0.99 0.01" range="0.10395 1.2" damping="0.05" frictionloss="0.4" axis="0 1 0" limited="true"/>
+          <geom name="geom_9" pos="0 0 0" quat="1 0 0 0" type="mesh" material="geom_9_material" mesh="rlink1_child1"/>
+          <site name="rspringsite2" size="0.006" pos="0.043214 0.008 -0.0251471" rgba="0.95 0.55 0.05 1"/>
+          <site name="rlink1_site2" pos="-0.0436648 0.011 0.0411508" rgba="1 1 0 1"/>
+          <body name="rwlink" pos="0.233282 -0.02945 -0.100477">
+            <inertial pos="0.000129414 0.0156078 1.51172e-05" quat="0.706532 -0.010401 -0.0103905 0.707528" mass="0.740593025136676" diaginertia="0.00115590313197142 0.000643834692368402 0.000641503418023438"/>
+            <joint name="rwheel" actuatorfrcrange="-5.2 5.2" armature="0.031" damping="0.02" frictionloss="0.19" axis="0 1 0"/>
+            <geom name="geom_10" quat="1 0 0 0" type="mesh" friction="0.8" material="geom_10_material" mesh="rwlink"/>
+          </body>
+        </body>
+      </body>
+      <body name="rlink4" pos="-7.222e-05 -0.1906 0.116">
+        <inertial pos="0.036098 0.0065342 0.0086062" quat="0.574771 0.463587 0.41187 0.533937" mass="0.195322582282647" diaginertia="0.000272848050954282 0.000249391729660857 3.55553664950183e-05"/>
+        <joint name="rjoint4" range="-0.234041 -0.234041" actuatorfrcrange="-40 40" ref="-0.234041" springref="-0.234041" armature="0.03" damping="0.2" axis="0 1 0" limited="false"/>
+        <geom name="geom_11" quat="1 0 0 0" type="mesh" material="geom_11_material" mesh="rlink4"/>
+        <body name="rlink4_child1" pos="0.0972737 0.019 0.023191">
+          <inertial pos="-0.044207 -0.0035 -0.0391792" quat="0.644838 0.290144 0.290144 0.644838" mass="0.102535475363977" diaginertia="0.00017692491736875 0.00017452707782802 4.10677408008388e-06"/>
+          <joint name="rlink4child1joint" range="-3.1416 3.1416" damping="0.02" frictionloss="0.15" axis="0 1 0"/>
+          <geom name="geom_12" pos="0 0 0" quat="1 0 0 0" type="mesh" material="geom_12_material" mesh="rlink4_child1"/>
+          <body name="rlink4_child2" pos="-0.088414 -0.014 -0.0783583">
+            <inertial pos="-0.0710417 0 0.0341136" quat="0.363791 0.606346 0.606346 0.363791" mass="0.173639641384028" diaginertia="0.000623402460753445 0.000599824053518011 2.46204062730015e-05"/>
+            <joint name="rlink4child2joint" range="-3.1416 3.1416" damping="0.02" frictionloss="0.15" axis="0 1 0"/>
+            <geom name="geom_13" pos="0 0 0" quat="1 0 0 0" type="mesh" material="geom_13_material" mesh="rlink4_child2"/>
+            <site name="rlink4_site1" pos="-0.108503 0 0.0467339" rgba="1 0 0 1"/>
+            <body name="rlink4_child3" pos="-0.152168 0.0105 0.0878846">
+              <inertial pos="-0.0572952 0 -0.00484922" quat="0.520657 0.478452 0.478452 0.520657" mass="0.106439240521908" diaginertia="0.00017622135608436 0.000173507107989769 4.48843443571403e-06"/>
+              <joint name="rlink4child3joint" range="-3.1416 3.1416" damping="0.02" frictionloss="0.15" axis="0 1 0"/>
+              <geom name="geom_14" pos="0 0 0" quat="1 0 0 0" type="mesh" material="geom_14_material" mesh="rlink4_child3"/>
+              <site name="rlink4_site2" pos="-0.11459 -0.009 -0.00969844" rgba="1 0 0 1"/>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="yaw" pos="-7.222e-05 0 0.2139">
+        <inertial pos="-0.0349278 0.02 0.0861" quat="-0.5 0.5 0.5 0.5" mass="1.5" diaginertia="0.00975313 0.0138656 0.0141125"/>
+        <joint name="yaw_hinge" armature="0.005" damping="0.02" limited="false"/>
+        <geom name="geom_0_split" pos="7.222e-05 0 -0.2139" type="mesh" material="geom_0_split_material_1" mesh="base_link_selected_rest"/>
+        <body name="pitch" pos="-0.0999278 0 0.1156">
+          <inertial pos="0.1 -0.002 0.0505" quat="0 0 0.707107 0.707107" mass="2.5" diaginertia="0.0136667 0.0266667 0.0296667"/>
+          <joint name="pitch_hinge" range="-0.349066 0.523599" armature="0.005" damping="0.3" axis="0 -1 0" limited="true"/>
+          <geom name="geom_0_split_split" pos="0.1 0 -0.3295" quat="1 0 0 0" type="mesh" material="geom_0_split_split_material_1" mesh="base_link_selected_selected"/>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <tendon>
+    <spatial name="left_gas_spring" limited="true" range="0.12 0.215" solreflimit="0.005" solimplimit="0.95 0.99 0.01" width="0.006" rgba="0.95 0.55 0.05 1">
+      <site site="lspringsite1"/>
+      <site site="lspringsite2"/>
+    </spatial>
+    <spatial name="right_gas_spring" limited="true" range="0.12 0.215" solreflimit="0.005" solimplimit="0.95 0.99 0.01" width="0.006" rgba="0.95 0.55 0.05 1">
+      <site site="rspringsite1"/>
+      <site site="rspringsite2"/>
+    </spatial>
+  </tendon>
+
+  <equality>
+    <connect name="Left_loop1" site1="llink4_site1" site2="llink1_site1" solref="0.001" solimp="0.99 0.99 0.01"/>
+    <connect name="Left_loop2" site1="llink4_site2" site2="llink1_site2" solref="0.001" solimp="0.99 0.99 0.01"/>
+    <connect name="Right_loop1" site1="rlink4_site1" site2="rlink1_site1" solref="0.001" solimp="0.99 0.99 0.01"/>
+    <connect name="Right_loop2" site1="rlink4_site2" site2="rlink1_site2" solref="0.001" solimp="0.99 0.99 0.01"/>
+  </equality>
+
+  <actuator>
+    <general name="ljoint1_actuator" joint="ljoint1" ctrlrange="-40 40" ctrllimited="true" forcelimited="true" forcerange="-40 40"/>
+    <general name="ljoint4_actuator" joint="ljoint4" ctrlrange="-40 40" ctrllimited="true" forcelimited="true" forcerange="-40 40"/>
+    <general name="lwheel_actuator" joint="lwheel" ctrlrange="-5.2 5.2" ctrllimited="true" forcelimited="true" forcerange="-5.2 5.2"/>
+    <general name="rjoint1_actuator" joint="rjoint1" ctrlrange="-40 40" ctrllimited="true" forcelimited="true" forcerange="-40 40"/>
+    <general name="rjoint4_actuator" joint="rjoint4" ctrlrange="-40 40" ctrllimited="true" forcelimited="true" forcerange="-40 40"/>
+    <general name="rwheel_actuator" joint="rwheel" ctrlrange="-5.2 5.2" ctrllimited="true" forcelimited="true" forcerange="-5.2 5.2"/>
+    <!-- 430 N at 0.215 m; linear fit of the 15 MPa curve, 1.816 N/mm compression.
+         Zero compression assumes the tendon upper limit; 90-95 mm is extrapolated. -->
+    <general name="left_gas_spring_actuator" tendon="left_gas_spring" forcelimited="true" forcerange="430 602.5" biastype="affine" gainprm="0" biasprm="820.4 -1815.8 -4"/>
+    <general name="right_gas_spring_actuator" tendon="right_gas_spring" forcelimited="true" forcerange="430 602.5" biastype="affine" gainprm="0" biasprm="820.4 -1815.8 -4"/>
+    <!-- Gimbal GM6020 motors, driven by a PD outside the policy: yaw at the rated 1.2 N m;
+         pitch raised to 4 N m to hold its 2.45 N m gravity load (the model is not balanced). -->
+    <general name="yaw_hinge_actuator" joint="yaw_hinge" ctrlrange="-1.2 1.2" ctrllimited="true" forcelimited="true" forcerange="-1.2 1.2"/>
+    <general name="pitch_hinge_actuator" joint="pitch_hinge" ctrlrange="-4 4" ctrllimited="true" forcelimited="true" forcerange="-4 4"/>
+  </actuator>
+
+  <sensor>
+    <framequat objtype="site" objname="imu" name="imu_quat"/>
+    <accelerometer site="imu" name="imu_accel"/>
+    <gyro site="imu" name="imu_gyro"/>
+    <jointpos joint="ljoint1" name="ljoint1_pos"/>
+    <jointpos joint="ljoint4" name="ljoint4_pos"/>
+    <jointpos joint="lwheel" name="lwheel_pos"/>
+    <jointpos joint="rjoint1" name="rjoint1_pos"/>
+    <jointpos joint="rjoint4" name="rjoint4_pos"/>
+    <jointpos joint="rwheel" name="rwheel_pos"/>
+    <jointvel joint="ljoint1" name="ljoint1_vel"/>
+    <jointvel joint="ljoint4" name="ljoint4_vel"/>
+    <jointvel joint="lwheel" name="lwheel_vel"/>
+    <jointvel joint="rjoint1" name="rjoint1_vel"/>
+    <jointvel joint="rjoint4" name="rjoint4_vel"/>
+    <jointvel joint="rwheel" name="rwheel_vel"/>
+
+    <tendonpos tendon="left_gas_spring" name="left_gas_spring_length"/>
+
+    <tendonpos tendon="right_gas_spring" name="right_gas_spring_length"/>
+
+    <tendonvel tendon="left_gas_spring" name="left_gas_spring_velocity"/>
+
+    <tendonvel tendon="right_gas_spring" name="right_gas_spring_velocity"/>
+
+    <actuatorfrc actuator="ljoint1_actuator" name="ljoint1_tor"/>
+
+    <actuatorfrc actuator="ljoint4_actuator" name="ljoint4_tor"/>
+
+    <actuatorfrc actuator="lwheel_actuator" name="lwheel_tor"/>
+
+    <actuatorfrc actuator="rjoint1_actuator" name="rjoint1_tor"/>
+
+    <actuatorfrc actuator="rjoint4_actuator" name="rjoint4_tor"/>
+
+    <actuatorfrc actuator="rwheel_actuator" name="rwheel_tor"/>
+
+    <actuatorfrc actuator="left_gas_spring_actuator" name="left_gas_spring_force"/>
+
+    <actuatorfrc actuator="right_gas_spring_actuator" name="right_gas_spring_force"/>
+  </sensor>
+
+  <keyframe>
+    <key name="home" qpos="-10.0042 0 0.178 1 0 0 0 0.396435 -0.533014 0 -0.333959 0.533014 -0.186028 0.533015 -0.396435 0.533014 0 0.333959 -0.533014 0.186028 -0.533015 0 0"/>
+    <key name="extended_35cm" qpos="0 0 0.4 1 0 0 0 0.75316 -1.16724 0 -0.753161 1.16724 -0.678557 1.16724 -0.753168 1.16726 0 0.753146 -1.16723 0.678554 -1.16725 0 0"/>
+    <key name="compressed_15cm" qpos="0 0 0.1 1 0 0 0 0.0327283 -0.10395 0 -0.0327652 0.103965 0.00717006 0.103969 -0.0327283 0.10395 0 0.0327651 -0.103965 -0.00717006 -0.103969 0 0"/>
+  </keyframe>
+</mujoco>
