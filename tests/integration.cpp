@@ -42,15 +42,68 @@ int main() {
     check(t.yaw>0.5 && t.max_tilt<0.35, "Yaw command did not turn the robot");
     reset();
     wbr_set_modes(sim.get(),1,0,0,0);
-    t=step(10,0,0.5);
-    check(t.state==6, "Spin mode was not passed to the firmware state machine");
+    t=step(ticks(5),0,info.spin_rate_default);
+    check(t.state==6 && t.yaw>20 && t.max_tilt<0.35 && t.nonwheel_contact_steps==0,
+          "Default spin did not rotate the balanced robot");
     wbr_set_modes(sim.get(),0,0,0,0);
-    t=step(2);
-    check(t.state==4, "Spin mode did not return to normal");
+    t=step(ticks(3));
+    check(t.state==4 && t.max_tilt<0.35, "Spin mode did not return to normal");
+    const double stopped_yaw=t.yaw;
+    t=step(ticks(1));
+    check(std::abs(t.yaw-stopped_yaw)<0.3, "Robot kept rotating after spin was stopped");
     reset();
+    wbr_set_modes(sim.get(),1,0,0,0);
+    t=step(ticks(3),0,-info.spin_rate_default);
+    check(t.state==6 && t.yaw<-10 && t.max_tilt<0.35 && t.nonwheel_contact_steps==0,
+          "Negative spin rate did not rotate the balanced robot in reverse");
+    reset();
+    t=step(ticks(1));
+    check(t.state==4 && std::abs(t.yaw)<0.1, "Reset retained the previous spin command");
+    auto check_jump=[&](double length, double settle_seconds, bool spinning) {
+      reset();
+      if (spinning) wbr_set_modes(sim.get(),1,0,0,0);
+      if (settle_seconds>0) step(ticks(settle_seconds),0,spinning ? info.spin_rate_default : 0,length);
+      wbr_set_modes(sim.get(),spinning,1,0,0);
+      bool saw_preparing=false, saw_jump=false, landed=false;
+      int airborne=0, longest_airborne=0;
+      for (int i=0;i<ticks(5);++i) {
+        t=step(1,0,spinning ? info.spin_rate_default : 0,length);
+        saw_preparing |= wbr_jump_preparing(sim.get()) != 0;
+        saw_jump |= t.state==8;
+        const int contacts=wbr_wheel_contact_mask(sim.get());
+        if (saw_jump && t.state==8 && contacts==0 && t.nonwheel_contact_steps==0) {
+          ++airborne;
+          if (airborne>longest_airborne) longest_airborne=airborne;
+        } else {
+          if (longest_airborne>=ticks(0.04) && contacts==3) landed=true;
+          airborne=0;
+        }
+      }
+      check(saw_preparing && saw_jump, "Jump was not prepared and executed");
+      check(longest_airborne>=ticks(0.04), "Jump did not lift both wheels off the environment");
+      check(landed && t.nonwheel_contact_steps==0 && t.max_tilt<0.36,
+            "Robot did not land and remain balanced after jumping");
+      check(t.state==(spinning ? 6 : 4), "Robot did not return to its previous motion mode");
+    };
+    check_jump(info.home_length,0,false);
+    check_jump(info.home_length,5,false);
+    check_jump(info.max_length,3,false);
+    check_jump(info.home_length,3,true);
+    reset();
+    t=step(1);
     wbr_set_modes(sim.get(),0,1,0,0);
     t=step(1);
-    check(t.state==8, "Jump request was not passed to the firmware state machine");
+    check(wbr_jump_preparing(sim.get())!=0, "Jump was not queued for preparation");
+    wbr_cancel_jump(sim.get());
+    wbr_set_modes(sim.get(),0,1,0,0);
+    t=step(1);
+    check(wbr_jump_preparing(sim.get())!=0, "New jump after cancellation was lost");
+    wbr_cancel_jump(sim.get());
+    for (int i=0;i<ticks(2);++i) {
+      t=step(1);
+      check(t.state!=8, "Cancelled jump still executed");
+    }
+    check(wbr_jump_preparing(sim.get())==0, "Cancelled jump remained pending");
     check(wbr_reset_mode(sim.get(),0,0,error,sizeof(error))==0, "Firmware startup reset failed");
     t=step(1);
     check(t.state==2, "Firmware startup did not enter flatten state");

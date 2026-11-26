@@ -37,46 +37,56 @@ endif()
 find_package(Threads REQUIRED)
 set(WBR_CONTROL_DIR "${CMAKE_CURRENT_SOURCE_DIR}/src/wbr_control")
 set(WBR_CONTROL_INCLUDES "${WBR_CONTROL_DIR}/controller/include" "${WBR_CONTROL_DIR}/utils/include")
+
+function(wbr_configure_target target)
+  if(MINGW)
+    target_link_options(${target} PRIVATE -static -static-libgcc -static-libstdc++)
+  endif()
+  if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(${target} PRIVATE -Wall -Wextra)
+  endif()
+endfunction()
+
 add_library(wbr_sim SHARED src/simulation.cpp src/mjcf_parameters.cpp
   src/wbr_control/controller/src/controller.cpp
   src/wbr_control/controller/src/control_thread.cpp
   src/wbr_control/controller/src/odometry.cpp
   src/wbr_control/utils/src/pid.cpp)
-target_include_directories(wbr_sim PRIVATE "${MUJOCO_INCLUDE_DIR}" "${CMAKE_CURRENT_SOURCE_DIR}/src" ${WBR_CONTROL_INCLUDES})
+target_include_directories(wbr_sim
+  PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/src"
+  PRIVATE "${MUJOCO_INCLUDE_DIR}" ${WBR_CONTROL_INCLUDES})
 target_link_libraries(wbr_sim PRIVATE "${MUJOCO_LIBRARY}" Threads::Threads)
 target_compile_definitions(wbr_sim PRIVATE WBR_SIM_BUILD)
-if(MINGW)
-  target_link_options(wbr_sim PRIVATE -static -static-libgcc -static-libstdc++)
-endif()
+wbr_configure_target(wbr_sim)
+
 add_executable(wbr_headless src/main.cpp)
 target_link_libraries(wbr_headless PRIVATE wbr_sim)
-if(MINGW)
-  target_link_options(wbr_headless PRIVATE -static -static-libgcc -static-libstdc++)
-endif()
+wbr_configure_target(wbr_headless)
+
 if(WIN32 AND EXISTS "${MUJOCO_ROOT}/mujoco.dll")
   add_custom_command(TARGET wbr_sim POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different
     "${MUJOCO_ROOT}/mujoco.dll" "$<TARGET_FILE_DIR:wbr_sim>/mujoco.dll")
 endif()
+
 enable_testing()
 add_executable(wbr_integration_test tests/integration.cpp)
-target_include_directories(wbr_integration_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
 target_link_libraries(wbr_integration_test PRIVATE wbr_sim)
-if(MINGW)
-  target_link_options(wbr_integration_test PRIVATE -static -static-libgcc -static-libstdc++)
-endif()
+wbr_configure_target(wbr_integration_test)
 add_test(NAME integration COMMAND wbr_integration_test)
 set_tests_properties(integration PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")
+
+add_test(NAME headless_spin COMMAND wbr_headless --flat --steps 1500 --spin --require-balance)
+set_tests_properties(headless_spin PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
+  PASS_REGULAR_EXPRESSION "\"yaw_rad\":[1-9]")
+
 add_executable(wbr_firmware_test tests/firmware_equivalence.cpp src/wbr_control/controller/src/odometry.cpp)
 target_include_directories(wbr_firmware_test PRIVATE ${WBR_CONTROL_INCLUDES})
-if(MINGW)
-  target_link_options(wbr_firmware_test PRIVATE -static -static-libgcc -static-libstdc++)
-endif()
+wbr_configure_target(wbr_firmware_test)
 add_test(NAME firmware_equivalence COMMAND wbr_firmware_test)
+
 add_executable(wbr_mjcf_test tests/mjcf_parameters_test.cpp)
-target_include_directories(wbr_mjcf_test PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src" "${MUJOCO_INCLUDE_DIR}")
+target_include_directories(wbr_mjcf_test PRIVATE "${MUJOCO_INCLUDE_DIR}")
 target_link_libraries(wbr_mjcf_test PRIVATE wbr_sim "${MUJOCO_LIBRARY}")
-if(MINGW)
-  target_link_options(wbr_mjcf_test PRIVATE -static -static-libgcc -static-libstdc++)
-endif()
+wbr_configure_target(wbr_mjcf_test)
 add_test(NAME mjcf_parameters COMMAND wbr_mjcf_test)
 set_tests_properties(mjcf_parameters PROPERTIES WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}")

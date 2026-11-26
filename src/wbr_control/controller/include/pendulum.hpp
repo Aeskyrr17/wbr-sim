@@ -9,227 +9,162 @@
 namespace chassis
 {
 
-template <typename hiptype, typename wheeltype>
+struct MotorFeedback
+{
+    float positionFdb = 0, speedFdb = 0, torqueFdb = 0;
+};
+
+struct SimMotor
+{
+    MotorFeedback motorFeedback;
+    float torqueSet = 0;
+};
+
 class Pendulum
 {
-protected:
     VMCsolver vmc;
     LegParameters model_;
     float gravity_;
     float timestep_;
+    bool reverse = false;
 
-    float prev_dlen;
-    float prev_dalpha;
-    bool reverse;
+    SimMotor* joint1 = nullptr;
+    SimMotor* joint4 = nullptr;
+    SimMotor* wheel = nullptr;
 
-    hiptype*   joint1;
-    hiptype*   joint4;
-    wheeltype* wheel;
-
-    float joint1_pos_init;
-    float joint4_pos_init;
-
-    float total_phi;
-    float last_phi;
-    float target_phi;
-    bool  phi_init;
-
-    int dir = 1;
-
-    /* counters */
-    uint32_t liftoff_count = 0, landing_count = 0, neutral_count = 0;
-
-    constexpr static float dlen_stable_threshold = 0.10f;
+    float prev_dlen = 0.0f;
+    float prev_dalpha = 0.0f;
+    float total_phi = 0.0f;
+    float last_phi = 0.0f;
+    float target_phi = 0.0f;
+    bool phi_init = false;
 
 public:
-
-    Pendulum(bool _reverse, hiptype* _joint1, hiptype* _joint4, wheeltype* _wheel,
-             const LegParameters& model = {}, float gravity = Numeric::Gravity, float timestep = 0.001f)
-        : vmc(model), model_(model), gravity_(gravity), timestep_(timestep), joint1(_joint1), joint4(_joint4), wheel(_wheel)
+    Pendulum(bool reverse, SimMotor* joint1, SimMotor* joint4, SimMotor* wheel,
+        const LegParameters& model = {}, float gravity = Numeric::Gravity, float timestep = 0.001f)
+        : vmc(model), model_(model), gravity_(gravity), timestep_(timestep), reverse(reverse),
+          joint1(joint1), joint4(joint4), wheel(wheel)
     {
-        this->reverse         = _reverse;
-        this->prev_dlen       = 0.0f;
-        this->prev_dalpha     = 0.0f;
-        this->neutral_count   = 0;
-        this->delta_init      = false;
-        this->dlen            = 0.0f;
-        this->joint1_pos_init = 0.0f;
-        this->joint4_pos_init = 0.0f;
-        this->flat            = false;
-        this->neutral         = false;
-        this->liftoff_count   = 0;
-        this->landing_count   = 0;
-
-        this->total_phi = 0.0f;
-        this->last_phi  = 0.0f;
-        this->phi_init  = false;
     }
 
-    float phi;
-    float dphi;
-    float alpha;
-    float dalpha;
-    float alpha_eq;
-
-    float len;
-    float dlen;
-
-    float N;
-    float Fs;
-    float Freal;
-    float Treal;
-
-    bool flat;
-    bool neutral;
-    bool delta_init = false;
+    float phi = 0.0f, dphi = 0.0f;
+    float alpha = 0.0f, dalpha = 0.0f, alpha_eq = 0.0f;
+    float len = 0.0f, dlen = 0.0f;
+    float N = 0.0f, Fs = 0.0f;
+    bool flat = false, neutral = false, delta_init = false;
 
     PID len_pd = PID(5000.0f, 0.0f, -1500.0f, 125.0f, 0.0f, PID_DVEL);
     PID phi_pd = PID(0.7f, 0.0f, 1.4f, 40.0f, 0.005f);
-
     SLOPE phi_updater = SLOPE(0.0f, 0.005f);
 
-    void Solve(float _pitch, float _dpitch, float _az, float spring_force = Fspring)
+    void Solve(float pitch, float dpitch, float az, float spring_force = SpringCompensationForce)
     {
-        float joint1_pos = this->joint1->motorFeedback.positionFdb;
-        float joint4_pos = this->joint4->motorFeedback.positionFdb;
-        float joint1_vel = this->joint1->motorFeedback.speedFdb;
-        float joint4_vel = this->joint4->motorFeedback.speedFdb;
-        float joint1_tor = this->joint1->motorFeedback.torqueFdb;
-        float joint4_tor = this->joint4->motorFeedback.torqueFdb;
+        const float j1_pos = joint1->motorFeedback.positionFdb;
+        const float j4_pos = joint4->motorFeedback.positionFdb;
+        const float j1_vel = joint1->motorFeedback.speedFdb;
+        const float j4_vel = joint4->motorFeedback.speedFdb;
+        const float j1_tor = reverse ? -joint1->motorFeedback.torqueFdb
+                                     : joint1->motorFeedback.torqueFdb;
+        const float j4_tor = reverse ? -joint4->motorFeedback.torqueFdb
+                                     : joint4->motorFeedback.torqueFdb;
 
-        float phi1  = this->reverse ? (PI - joint1_pos) : (PI + joint1_pos);
-        float phi4  = this->reverse ? (-joint4_pos)     : (joint4_pos);
-        float dphi1 = this->reverse ? (-joint1_vel)     : (joint1_vel);
-        float dphi4 = this->reverse ? (-joint4_vel)     : (joint4_vel);
-        joint1_tor  = this->reverse ? (-joint1_tor)     : (joint1_tor);
-        joint4_tor  = this->reverse ? (-joint4_tor)     : (joint4_tor);
+        const float phi1 = reverse ? (PI - j1_pos) : (PI + j1_pos);
+        const float phi4 = reverse ? (-j4_pos) : j4_pos;
+        const float qdot[2] = {reverse ? -j1_vel : j1_vel, reverse ? -j4_vel : j4_vel};
+        float xdot[2]{};
 
-        this->vmc.Resolve(phi1, phi4, spring_force);
+        vmc.Resolve(phi1, phi4, spring_force);
+        vmc.VMCVelCal(qdot, xdot);
 
-        float qdot[2] = {dphi1, dphi4};
-        float xdot[2] = {0.0f, 0.0f};
-        this->vmc.VMCVelCal(qdot, xdot);
+        len = vmc.GetLen();
+        dlen = xdot[0];
+        phi = vmc.GetPhi();
+        dphi = xdot[1];
 
-        this->len  = this->vmc.GetLen();
-        this->dlen = xdot[0];
+        total_phi = phi_init ? total_phi + Numeric::LoopFloatConstrain(phi - last_phi, -PI, PI) : phi;
+        last_phi = phi;
+        phi_init = true;
 
-        phi = this->vmc.GetPhi();
-        this->dphi = xdot[1];
+        alpha = Numeric::LoopFloatConstrain(phi - 0.5f * PI + pitch, -PI, PI);
+        dalpha = dphi + dpitch;
+        alpha_eq = alpha_eq_coeff[0] + alpha_eq_coeff[1] * len + alpha_eq_coeff[2] * len * len;
 
-        if (!this->phi_init)
-        {
-            this->total_phi = phi;
-            this->last_phi  = phi;
-            this->phi_init  = true;
-        }
-        else
-        {
-            this->total_phi += LoopFloatConstrain(phi - this->last_phi, -PI, PI);
-            this->last_phi = phi;
-        }
+        const float treal[2] = {j1_tor, j4_tor};
+        float trev[2]{};
+        vmc.VMCRevCal(trev, treal);
+        Fs = vmc.GetFs();
 
-        this->alpha    = Numeric::LoopFloatConstrain(phi - 0.5f*PI + _pitch, -PI, PI);
-        this->dalpha   = this->dphi + _dpitch;
-        this->alpha_eq = alpha_eq_coeff[0]
-                       + alpha_eq_coeff[1] * this->len
-                       + alpha_eq_coeff[2] * this->len * this->len;
+        const float cos_alpha = std::cos(alpha);
+        const float sin_alpha = std::sin(alpha);
+        const float ddlen = dlen - prev_dlen;
+        const float ddalpha = dalpha - prev_dalpha;
+        const float zw = (az - gravity_) - ddlen * cos_alpha + 2.0f * dlen * dalpha * sin_alpha +
+                         len * ddalpha * sin_alpha + len * dalpha * dalpha * cos_alpha;
+        N = (trev[0] + Fs) * cos_alpha + model_.wheel_mass * (gravity_ + zw);
 
-        float Treal[2] = {joint1_tor, joint4_tor};
-        float Trev[2]  = {0.0f, 0.0f};
-        this->vmc.VMCRevCal(Trev, Treal);
-        this->Freal = Trev[0];
-        this->Treal = Trev[1];
-        this->Fs = this->vmc.GetFs();
-        float cos_alpha = std::cos(this->alpha);
-        float sin_alpha = std::sin(this->alpha);
-        float P  = (Trev[0]+this->Fs) * cos_alpha;
-                //   + Trev[1] / this->len * sin_alpha;
-        float ddlen   = this->dlen - this->prev_dlen;
-        float ddalpha = this->dalpha - this->prev_dalpha;
-
-        float Zw = (_az - gravity_)
-                - ddlen * cos_alpha
-                + 2.0f * this->dlen * this->dalpha * sin_alpha
-                + this->len * ddalpha * sin_alpha
-                + this->len * this->dalpha * this->dalpha * cos_alpha;
-
-        this->N = P + model_.wheel_mass * gravity_ + model_.wheel_mass * Zw;
-
-        this->neutral = Numeric::abs(this->alpha) < 0.5f;
-        this->flat    = (2.5f <= phi && phi <= 3.1f);
-
-        this->prev_dlen = this->dlen;
-        this->prev_dalpha = this->dalpha;
+        neutral = Numeric::abs(alpha) < 0.5f;
+        flat = (2.5f <= phi && phi <= 3.1f);
+        prev_dlen = dlen;
+        prev_dalpha = dalpha;
     }
 
     void Relax()
     {
-        this->neutral    = false;
-        this->delta_init = false;
-        this->neutral_count = 0;
-        this->landing_count = 0;
-        this->liftoff_count = 0;
-
-        this->phi_init = false;
-
-        this->joint1->KP = 0.0f; this->joint4->KP = 0.0f;
-        this->joint1->KD = 0.0f; this->joint4->KD = 0.0f;
-        this->joint1->speedSet  = 0.0f; this->joint1->torqueSet  = 0.0f;
-        this->joint4->speedSet  = 0.0f; this->joint4->torqueSet  = 0.0f;
-        this->wheel->currentSet = 0.0f;
-        this->len_pd.Clear();
-        this->phi_pd.Clear();
+        neutral = false;
+        delta_init = false;
+        phi_init = false;
+        joint1->torqueSet = 0.0f;
+        joint4->torqueSet = 0.0f;
+        wheel->torqueSet = 0.0f;
+        len_pd.Clear();
+        phi_pd.Clear();
     }
 
-    float PhiControl(float _phi, float _kp, float _kd, float _slope, bool positive)
+    float PhiControl(float target, float kp, float kd, float slope, bool positive)
     {
-        if (!this->delta_init)
+        if (!delta_init)
         {
-            this->phi_updater.SetDefault(this->total_phi);
-            this->phi_updater.SetPath(_slope * timestep_ / 0.001f);
-            this->target_phi = _phi;
-            while (this->target_phi - this->total_phi > PI)
-                this->target_phi -= 2.0f * PI;
-
-            while (this->target_phi - this->total_phi < -PI)
-                this->target_phi += 2.0f * PI;
-
-            if (positive && this->target_phi < this->total_phi)
-                this->target_phi += 2.0f * PI;
-            else if (!positive && this->target_phi > this->total_phi)
-                this->target_phi -= 2.0f * PI;
-
-            this->delta_init = true;
+            phi_updater.SetDefault(total_phi);
+            phi_updater.SetPath(slope * timestep_ / 0.001f);
+            target_phi = total_phi + Numeric::LoopFloatConstrain(target - total_phi, -PI, PI);
+            if (positive && target_phi < total_phi)
+            {
+                target_phi += 2.0f * PI;
+            }
+            else if (!positive && target_phi > total_phi)
+            {
+                target_phi -= 2.0f * PI;
+            }
+            delta_init = true;
         }
-
-        this->phi_pd.Tuning(_kp, 0.0f, _kd * 0.001f / timestep_);
-
-        this->phi_pd.ref = this->phi_updater.UpdateVal(this->target_phi);
-        this->phi_pd.fdb = this->total_phi;
-
-        this->phi_pd.UpdateResult(this->dphi);
-
-        return this->phi_pd.result;
+        phi_pd.Tuning(kp, 0.0f, kd * 0.001f / timestep_);
+        phi_pd.ref = phi_updater.UpdateVal(target_phi);
+        phi_pd.fdb = total_phi;
+        phi_pd.UpdateResult(dphi);
+        return phi_pd.result;
     }
 
-    float LenControl(float _ref)
+    float LenControl(float ref)
     {
-        this->len_pd.ref = _ref;
-        this->len_pd.fdb = this->len;
-        this->len_pd.UpdateResult(this->dlen);
-        return this->len_pd.result;
+        len_pd.ref = ref;
+        len_pd.fdb = len;
+        len_pd.UpdateResult(dlen);
+        return len_pd.result;
     }
 
-    void TorqueControl(float *_F, float _Tw)
+    void TorqueControl(const float* F, float Tw)
     {
-        float T[2] = {0.0f, 0.0f};
-        this->vmc.VMCCal(_F, T);
-        const float hip_sign = this->reverse ? -1.0f : 1.0f;
-        const float wheel_sign = this->reverse ? 1.0f : -1.0f;
-        this->joint1->torqueSet = Numeric::FloatConstrain(T[0] * hip_sign, model_.hip_lower[0], model_.hip_upper[0]);
-        this->joint4->torqueSet = Numeric::FloatConstrain(T[1] * hip_sign, model_.hip_lower[1], model_.hip_upper[1]);
-        this->wheel->currentSet = Numeric::FloatConstrain(_Tw * wheel_sign, model_.wheel_lower, model_.wheel_upper) * Tk_wheel;
+        float T[2]{};
+        vmc.VMCCal(F, T);
+        const float hip_sign = reverse ? -1.0f : 1.0f;
+        const float wheel_sign = reverse ? 1.0f : -1.0f;
+        joint1->torqueSet =
+            Numeric::FloatConstrain(T[0] * hip_sign, model_.hip_lower[0], model_.hip_upper[0]);
+        joint4->torqueSet =
+            Numeric::FloatConstrain(T[1] * hip_sign, model_.hip_lower[1], model_.hip_upper[1]);
+        wheel->torqueSet =
+            Numeric::FloatConstrain(Tw * wheel_sign, model_.wheel_lower, model_.wheel_upper);
     }
 };
 
-};
+} // namespace chassis

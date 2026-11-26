@@ -1,5 +1,4 @@
-#ifndef SLOPE_HPP
-#define SLOPE_HPP
+#pragma once
 
 #include "math.hpp"
 
@@ -10,19 +9,22 @@ protected:
     float _increase_path;
     float _decrease_path;
     bool _reached;
+
 public:
-    SLOPE(float default_val, float path) : _val(default_val), _reached(false) 
+    SLOPE(float default_val, float path) : _val(default_val), _reached(false)
     {
         _increase_path = path;
         _decrease_path = path;
     }
+
     SLOPE() = default;
-    inline void SetDefault(float val) 
+
+    inline void SetDefault(float val)
     {
         _val = val;
     }
 
-    inline void SetPath(float path) 
+    inline void SetPath(float path)
     {
         _increase_path = path;
         _decrease_path = path;
@@ -38,27 +40,27 @@ public:
         _decrease_path = path;
     }
 
-    inline float GetVal() 
+    float GetVal() const
     {
         return _val;
     }
 
-    float UpdateVal(float new_val) 
+    float UpdateVal(float new_val)
     {
         float delta = new_val - _val;
-        if ((delta>=0.0f&&delta<_increase_path) || (delta<0.0f&&delta>-_decrease_path)) 
+        if ((delta >= 0.0f && delta < _increase_path) || (delta < 0.0f && delta > -_decrease_path))
         {
             _val = new_val;
             _reached = true;
-        } 
-        else 
+        }
+        else
         {
             _reached = false;
-            if (new_val < _val) 
+            if (new_val < _val)
             {
                 _val -= _decrease_path;
-            } 
-            else 
+            }
+            else
             {
                 _val += _increase_path;
             }
@@ -66,10 +68,8 @@ public:
         return _val;
     }
 
-    bool CheckReached() 
+    bool CheckReached() const
     {
         return _reached;
     }
 };
-
-#endif
