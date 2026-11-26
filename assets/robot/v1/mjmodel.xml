@@ -159,6 +159,15 @@
     <connect name="Right_loop2" site1="rlink4_site2" site2="rlink1_site2" solref="0.001" solimp="0.99 0.99 0.01"/>
   </equality>
 
+  <contact>
+    <exclude body1="base_link" body2="llink4_child1"/>
+    <exclude body1="base_link" body2="rlink4_child1"/>
+    <exclude body1="llink1" body2="llink4"/>
+    <exclude body1="llink1" body2="llink4_child3"/>
+    <exclude body1="rlink1" body2="rlink4"/>
+    <exclude body1="rlink1" body2="rlink4_child3"/>
+  </contact>
+
   <actuator>
     <general name="ljoint1_actuator" joint="ljoint1" ctrlrange="-40 40" ctrllimited="true" forcelimited="true" forcerange="-40 40"/>
     <general name="ljoint4_actuator" joint="ljoint4" ctrlrange="-40 40" ctrllimited="true" forcelimited="true" forcerange="-40 40"/>

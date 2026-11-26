@@ -73,7 +73,7 @@ int main() {
       const int b1=snapshot->geom_bodyid[state->contact[i].geom[0]], b2=snapshot->geom_bodyid[state->contact[i].geom[1]];
       has_self_contact |= snapshot->body_rootid[b1]==root && snapshot->body_rootid[b2]==root;
     }
-    check(has_self_contact,"Expected MJCF self-collision fixture to be active");
+    check(!has_self_contact,"Unexpected robot internal self-collision at home keyframe");
     bool saturated=false;
     for (int i=0;i<100;++i) {
       if (wbr_step(sim.get(),1,2,0,info.home_length,1,error,sizeof(error))) throw std::runtime_error(error);
